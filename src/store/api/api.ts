@@ -53,8 +53,11 @@ export const getCertificateById = async (id: number) => {
 
 export const getAllIntegrations = async () => {
   const response = await axiosInstance.get("/integration/get-all");
-  return response.data;
-}
+  const payload = response.data;
+  if (Array.isArray(payload)) return payload;
+  if (Array.isArray(payload?.data)) return payload.data;
+  return [];
+};
 
 
 export const getAllActivities = async () => {
@@ -140,3 +143,4 @@ export const getAllMembers = async () => {
   const response = await axiosInstance.get("/members/get-all?limit=1000");
   return response.data?.data ?? response.data;
 };
+

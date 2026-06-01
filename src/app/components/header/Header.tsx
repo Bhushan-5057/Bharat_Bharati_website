@@ -10,6 +10,7 @@ import { getCertificateById } from "@/store/api/api";
 import { fetchAllActivities } from "@/store/redux/slices/activitySlice";
 import { fetchCertificates } from "@/store/redux/slices/certificateSlice ";
 import { fetchCities } from "@/store/redux/slices/citySlice";
+import Notification from "../Notification/notification";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -91,10 +92,12 @@ export default function Header() {
     },
     {
       name: "Cities",
-      dropdown: cities.map((c: any) => ({
-        name: c.title,
-        href: `/cities/${c.id}`,
-      })),
+      dropdown: Array.isArray(cities)
+        ? cities.map((c: any) => ({
+          name: c.title,
+          href: `/cities/${c.id}`,
+        }))
+        : [],
     },
     { name: "Blogs", href: "/blogs" },
     {
@@ -111,6 +114,7 @@ export default function Header() {
       className="w-full sticky top-0 bg-white shadow-sm z-50"
       style={{ fontFamily: "var(--font-jost)" }}
     >
+      <Notification />
       <div className="w-[90%] max-w-7xl mx-auto flex items-center justify-between px-4 py-3 gap-4 md:gap-6">
         <Link href="/">
           <Image

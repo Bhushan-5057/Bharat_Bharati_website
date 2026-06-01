@@ -7,6 +7,53 @@ import { AppDispatch, RootState } from "@/store/redux/store";
 import { fetchActivityById } from "@/store/redux/slices/activitySlice";
 import Image from "next/image";
 
+const getImageMimeType = (fileName?: string) => {
+    const extension = fileName?.split(".").pop()?.toLowerCase();
+
+    if (extension === "png") return "image/png";
+    if (extension === "webp") return "image/webp";
+    if (extension === "gif") return "image/gif";
+
+    return "image/jpeg";
+};
+
+const bytesToBase64 = (bytes: number[] | Uint8Array) => {
+    let binary = "";
+    const chunkSize = 0x8000;
+
+    for (let index = 0; index < bytes.length; index += chunkSize) {
+        const chunk = bytes.slice(index, index + chunkSize);
+        binary += String.fromCharCode(...Array.from(chunk));
+    }
+
+    return btoa(binary);
+};
+
+const getBase64ImageData = (data: unknown) => {
+    if (!data) return "";
+    if (typeof data === "string") return data.trim();
+    if (Array.isArray(data)) return bytesToBase64(data);
+
+    if (typeof data === "object" && "data" in data) {
+        const payload = (data as { data?: unknown }).data;
+
+        if (typeof payload === "string") return payload.trim();
+        if (Array.isArray(payload)) return bytesToBase64(payload);
+        if (payload instanceof Uint8Array) return bytesToBase64(payload);
+    }
+
+    return "";
+};
+
+const getActivityImageSrc = (data: unknown, fileName?: string) => {
+    const base64Data = getBase64ImageData(data);
+
+    if (!base64Data) return "";
+    if (base64Data.startsWith("data:image/")) return base64Data;
+
+    return `data:${getImageMimeType(fileName)};base64,${base64Data}`;
+};
+
 export default function ActivityDetailsPage() {
     const { id } = useParams();
     const dispatch = useDispatch<AppDispatch>();
@@ -53,6 +100,10 @@ export default function ActivityDetailsPage() {
                 .filter((line) => line.length > 0)
         ),
     ];
+    const activityImageSrc = getActivityImageSrc(
+        selectedActivity.data,
+        selectedActivity.file_name
+    );
 
     return (
         <div
@@ -94,10 +145,10 @@ export default function ActivityDetailsPage() {
 
                 <div className="w-full flex flex-col lg:flex-row items-center lg:items-start gap-10 mt-10">
                     <div className="w-full lg:w-1/2 flex justify-center">
-                        {selectedActivity.data ? (
+                        {activityImageSrc ? (
                             <div className="w-full max-w-[650px] rounded-2xl overflow-hidden  bg-white/0 flex justify-center items-center p-2">
                                 <Image
-                                    src={`data:image/png;base64,${selectedActivity.data}`}
+                                    src={activityImageSrc}
                                     alt={selectedActivity.title}
                                     width={650}
                                     height={400}

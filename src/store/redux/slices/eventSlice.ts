@@ -1,5 +1,5 @@
 import { getAllIntegrations } from "@/store/api/api";
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 
 export interface Integration {
   id: number;
@@ -7,6 +7,11 @@ export interface Integration {
   description: string;
   file_name: string;
   data?: string;
+  event_date?: string;
+  event_time?: string;
+  start_time?: string;
+  end_time?: string;
+  venue?: string;
 }
 
 interface IntegrationState {
@@ -22,7 +27,11 @@ const initialState: IntegrationState = {
 };
 
 // Fetch data
-export const fetchIntegrations = createAsyncThunk(
+export const fetchIntegrations = createAsyncThunk<
+  Integration[],
+  void,
+  { rejectValue: string }
+>(
   "integrations/fetchAll",
   async (_, { rejectWithValue }) => {
     try {
@@ -43,13 +52,13 @@ const integrationSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchIntegrations.fulfilled, (state, action) => {
+      .addCase(fetchIntegrations.fulfilled, (state, action: PayloadAction<Integration[]>) => {
         state.loading = false;
-        state.integrations = action.payload;
+        state.integrations = Array.isArray(action.payload) ? action.payload : [];
       })
       .addCase(fetchIntegrations.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload as string;
+        state.error = action.payload ?? "Failed to fetch integrations";
       });
   },
 });

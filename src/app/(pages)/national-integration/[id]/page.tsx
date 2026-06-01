@@ -9,6 +9,21 @@ import Link from "next/link";
 import { CircleStop } from "lucide-react";
 import { fetchIntegrations } from "@/store/redux/slices/eventSlice";
 
+const formatToAmPm = (time?: string) => {
+  if (!time) return "";
+  const value = time.trim();
+  const match = value.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (!match) return value;
+
+  const hours = Number(match[1]);
+  const minutes = match[2];
+  if (Number.isNaN(hours) || hours < 0 || hours > 23) return value;
+
+  const suffix = hours >= 12 ? "PM" : "AM";
+  const hour12 = hours % 12 || 12;
+  return `${hour12}:${minutes} ${suffix}`;
+};
+
 const Skeleton = () => (
   <div className="animate-pulse flex flex-col gap-4 w-full">
     <div className="h-6 bg-gray-300 rounded w-3/4 mx-auto"></div>
@@ -43,6 +58,13 @@ const IntegrationDetails = () => {
   const otherIntegrations = integrations.filter(
     (item) => item.id !== Number(id)
   );
+  const integrationTime =
+    integration?.start_time || integration?.end_time
+      ? [integration.start_time, integration.end_time]
+          .map((time) => formatToAmPm(time))
+          .filter(Boolean)
+          .join(" - ")
+      : formatToAmPm(integration?.event_time);
 
   if (!integration)
     return (
@@ -68,6 +90,29 @@ const IntegrationDetails = () => {
         >
           {integration.title}
         </h1>
+
+        {(integration.event_date || integrationTime || integration.venue) && (
+          <div
+            className="mt-5 flex flex-wrap justify-center gap-5 text-sm sm:text-base"
+            style={{ fontFamily: "var(--font-jost)" }}
+          >
+            {integration.event_date && (
+              <span className=" text-orange-700 text-base sm:text-lg font-semibold transition duration-300">
+                Date: {integration.event_date}
+              </span>
+            )}
+            {integrationTime && (
+              <span className=" text-blue-700 text-base sm:text-lg font-semibold transition duration-300">
+                Time: {integrationTime}
+              </span>
+            )}
+            {integration.venue && (
+              <span className=" text-green-700 text-base sm:text-lg font-semibold transition duration-300">
+                Venue: {integration.venue}
+              </span>
+            )}
+          </div>
+        )}
 
         <div className="w-full flex flex-col lg:flex-row items-center lg:items-start gap-10 mt-10">
           <div className="w-full lg:w-1/2 flex justify-center">
@@ -133,3 +178,4 @@ const IntegrationDetails = () => {
 };
 
 export default IntegrationDetails;
+

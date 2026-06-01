@@ -7,6 +7,13 @@ export interface Activity {
   description: string;
   file_name: string;
   data: string;
+  event_date?: string;
+  event_time?: string;
+  start_time?: string;
+  end_time?: string;
+  date?: string;
+  time?: string;
+  venue?: string;
   imageUrl?: string;
   created_by?: number;
   creator?: { id: number; name: string };
