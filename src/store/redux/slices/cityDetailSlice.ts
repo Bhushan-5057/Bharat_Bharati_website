@@ -16,7 +16,7 @@ const initialState: CityDetailState = {
 // ✅ Thunk for fetching city by id
 export const fetchCityById = createAsyncThunk(
   "cityDetail/fetchById",
-  async (id: number) => {
+  async (id: number | string) => {
     return await getCityById(id);
   }
 );

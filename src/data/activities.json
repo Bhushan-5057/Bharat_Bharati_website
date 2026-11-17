@@ -1,0 +1,38 @@
+{
+  "hero": {
+    "subtitle": "BHARAT BHARTI",
+    "title": "Our Activities",
+    "description": "We believe in building a stronger, more united India through education, cultural engagement, public service, and grassroots action. Every initiative is designed to inspire leadership, social responsibility, and national awareness among citizens of all ages."
+  },
+  "overview": {
+    "eyebrow": "What We Do",
+    "title": "Meaningful programmes that connect people with purpose",
+    "description": "From educational support to national integration campaigns, our activities create spaces for dialogue, action, and belonging. Each programme is shaped to reflect the values of unity, harmony, and service that Bharat Bharti stands for."
+  },
+  "highlights": [
+    {
+      "title": "Education & Empowerment",
+      "description": "Supporting schools, learners, and youth with access to meaningful academic opportunities and character-building experiences."
+    },
+    {
+      "title": "Cultural Pride",
+      "description": "Celebrating heritage, tradition, and Indian values through curated experiences that help younger generations connect with their roots."
+    },
+    {
+      "title": "Community Service",
+      "description": "Mobilising volunteers for grassroots initiatives that strengthen local communities and reinforce social responsibility."
+    },
+    {
+      "title": "National Integration",
+      "description": "Creating inclusive platforms where diversity is celebrated and the idea of one nation remains central to every action."
+    }
+  ],
+  "journey": {
+    "title": "A mission rooted in action",
+    "paragraphs": [
+      "Bharat Bharti works with the conviction that development is most powerful when it is both practical and people-centered. Through each initiative, we work to strengthen public awareness, civic engagement, and cultural identity.",
+      "Our activities create a bridge between aspiration and action. They bring together students, families, volunteers, and communities for learning opportunities, service efforts, and celebrations that reflect the spirit of India.",
+      "By connecting local participation with a national vision, we help build a society that is informed, compassionate, and united in purpose."
+    ]
+  }
+}

@@ -1,82 +1,97 @@
-"use client";
- 
-import { useEffect } from "react";
 import Image from "next/image";
 import { IMAGES } from "@/app/lib/uilts";
 import { Check } from "lucide-react";
- 
+import Reveal from "@/app/ui/Reveal";
+
+const missionPoints = [
+  "Let people from various regions and communities living in the same city come together to bring alive the vision of a Mini India.",
+  "Let the light of mutual harmony dispel the fog of narrow regionalism.",
+  "Let every person be connected to one another.",
+  "Let every person be rooted in the soil of this nation.",
+  "Let a deep devotion to India awaken in every heart.",
+];
+
 export default function VisionMissionSection() {
   return (
- 
- 
-    <section className="w-full bg-gradient-to-r from-[#fdfdfd] via-[#f9fafb] to-[#eef2f7] py-16 px-6 md:px-12 font-jost">
-      <div className="grid md:grid-cols-2 gap-10 items-center max-w-7xl mx-auto">
-        <div className="flex justify-center">
-          <Image
-            src={IMAGES.VISION}
-            alt="Our Vision"
-            width={600}
-            height={300}
-            className="rounded-lg object-contain shadow-lg"
-          />
-        </div>
-        <div className="text-left">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-[#e42d29] mb-6">
-            OUR VISION
-          </h2>
-          <p className="text-[#444] text-lg leading-relaxed mb-4">
-            Let Indian society blossom like a beautiful garden filled with
-            diverse flowers, nurturing the distinct identities of caste, sect,
-            region, and language, while maintaining harmony among all.
-          </p>
-          <p className="text-[#444] text-lg leading-relaxed mb-4">
-            Through festivals, celebrations, dances, art, and traditions, let
-            every citizen experience the sacred stream of our cultural heritage.
-          </p>
-          <p className="text-[#444] text-lg leading-relaxed">
-            May the rich life of this land—lofty like the Himalayas and deep
-            like the ocean— serve as an inspiration to the entire world.
-          </p>
+    <section className="overflow-hidden">
+      <div className="section-shell bg-white">
+        <div className="container-trust grid items-center gap-10 md:grid-cols-2 md:gap-14">
+          <Reveal>
+            <div className="img-frame aspect-[16/11]">
+              <Image
+                src={IMAGES.VISION}
+                alt="Our Vision"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="eyebrow">OUR VISION</p>
+            <h2 className="heading-section mt-3">A garden of many flowers, one soil</h2>
+            <div
+              className="ml-0 mt-4 h-1 w-24 rounded-full"
+              style={{
+                background:
+                  "linear-gradient(to right, #FF9933, #FFFFFF, #138808)",
+              }}
+            />
+            <div className="mt-6 space-y-4 text-[1.05rem] leading-[1.8] text-muted">
+              <p>
+                Let Indian society blossom like a beautiful garden filled with
+                diverse flowers, nurturing the distinct identities of caste, sect,
+                region, and language, while maintaining harmony among all.
+              </p>
+              <p>
+                Through festivals, celebrations, dances, art, and traditions, let
+                every citizen experience the sacred stream of our cultural heritage.
+              </p>
+              <p>
+                May the rich life of this land—lofty like the Himalayas and deep
+                like the ocean—serve as an inspiration to the entire world.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </div>
- 
-      {/* MISSION */}
-      <div className="bg-gradient-to-r from-[#eef2f7] via-[#e6ecf5] to-[#fdfdfd] mt-16 py-16 px-8 md:px-16 w-full rounded-2xl shadow-inner">
-        <div className="grid md:grid-cols-2 gap-10 items-center max-w-7xl mx-auto">
-          <div className="text-left max-w-xl xl:px-10">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-[#e26a2c] mb-6">
-              OUR MISSION
-            </h2>
-            <ul className="text-[#333] text-lg leading-relaxed space-y-5">
-              {[
-                "Let people from various regions and communities living in the same city come together to bring alive the vision of a Mini India.",
-                "Let the light of mutual harmony dispel the fog of narrow regionalism.",
-                "Let every person be connected to one another.",
-                "Let every person be rooted in the soil of this nation.",
-                "Let a deep devotion to India awaken in every heart.",
-              ].map((text, idx) => (
-                <li key={idx} className="flex gap-3 items-start">
-                  <span className="inline-flex w-6 h-6 bg-[#2b9348] rounded-full items-center justify-center flex-shrink-0 mt-1">
-                    <Check className="w-3 h-3 text-white" strokeWidth={2} />
+
+      <div className="section-shell bg-cream-dark">
+        <div className="container-trust grid items-center gap-10 md:grid-cols-2 md:gap-14">
+          <Reveal className="order-2 md:order-1">
+            <p className="eyebrow">OUR MISSION</p>
+            <h2 className="heading-section mt-3">Harmony that takes root</h2>
+            <div
+              className="ml-0 mt-4 h-1 w-24 rounded-full"
+              style={{
+                background:
+                  "linear-gradient(to right, #FF9933, #FFFFFF, #138808)",
+              }}
+            />
+            <ul className="mt-6 space-y-4">
+              {missionPoints.map((text) => (
+                <li key={text} className="flex items-start gap-3 text-[1.05rem] leading-[1.75] text-muted">
+                  <span className="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-trust text-white">
+                    <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                   </span>
                   <span>{text}</span>
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="flex justify-center">
-            <Image
-              src={IMAGES.MISSION}
-              alt="Our Mission"
-              width={700}
-              height={400}
-              className="rounded-lg object-contain shadow-lg"
-            />
-          </div>
+          </Reveal>
+          <Reveal delay={0.08} className="order-1 md:order-2">
+            <div className="img-frame aspect-[16/11]">
+              <Image
+                src={IMAGES.MISSION}
+                alt="Our Mission"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
   );
 }
- 
- 

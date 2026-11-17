@@ -1,0 +1,71 @@
+{
+  "listing": {
+    "eyebrow": "BHARAT BHARTI BLOGS",
+    "title": "Explore Our Blogs & Insights",
+    "description": "Read reflections on Indian culture, education, service, national integration and community work. These articles bring more context to the ideas and initiatives that guide Bharat Bharti.",
+    "defaultExcerpt": "A thoughtful note from Bharat Bharti on culture, education, national service and the values that strengthen community life.",
+    "highlights": [
+      {
+        "title": "Culture",
+        "description": "Stories and reflections rooted in India's civilisational heritage."
+      },
+      {
+        "title": "Education",
+        "description": "Ideas that connect learning with character, confidence and responsibility."
+      },
+      {
+        "title": "Service",
+        "description": "Updates from initiatives that bring people and communities together."
+      }
+    ]
+  },
+  "sidebar": {
+    "heading": "Why These Notes Matter",
+    "description": "Each blog adds context to Bharat Bharti's work by connecting daily action with long-term cultural and social purpose.",
+    "points": [
+      "Understand the thinking behind our initiatives.",
+      "Follow stories from education, culture and service.",
+      "Explore ideas that support national unity."
+    ]
+  },
+  "detail": {
+    "introFallback": "This article reflects Bharat Bharti's commitment to education, cultural awareness, national integration and constructive community work.",
+    "fallbackParagraphs": [
+      "Bharat Bharti works with the belief that lasting social change begins with awareness, discipline and a deep respect for India's cultural foundations.",
+      "Our blogs are written to preserve context around this work. They explain why education, service, culture and responsible citizenship are connected parts of the same national journey.",
+      "Through these reflections, readers can understand the values behind our activities and the larger purpose that guides our institutions and community initiatives."
+    ],
+    "sections": [
+      {
+        "title": "Connecting Thought With Action",
+        "paragraphs": [
+          "Every initiative becomes stronger when people understand the reason behind it. These notes bring together ideas from education, culture, service and social responsibility.",
+          "They help readers see how local efforts can contribute to a wider spirit of unity, awareness and nation building."
+        ]
+      },
+      {
+        "title": "A Culture of Responsibility",
+        "paragraphs": [
+          "Bharat Bharti encourages a way of thinking where knowledge is joined with values. Education is not only about information; it is also about building character and social commitment.",
+          "The blog section is a space to share that vision in a simple, readable and meaningful way."
+        ]
+      }
+    ],
+    "closing": {
+      "title": "Continuing The Journey",
+      "description": "The thoughts shared here are part of an ongoing effort to strengthen awareness, service and cultural confidence across communities."
+    },
+    "related": {
+      "eyebrow": "CONTINUE READING",
+      "title": "Explore Other Blogs",
+      "description": "Move to another reflection without returning to the listing. Each note adds more context to Bharat Bharti's work in culture, education and service.",
+      "sidebarTitle": "More Blogs",
+      "sidebarDescription": "Jump to another article without going back to the listing.",
+      "viewAll": "View all blogs",
+      "readMore": "Read",
+      "previous": "Previous blog",
+      "next": "Next blog",
+      "empty": "More blogs will appear here soon."
+    }
+  }
+}

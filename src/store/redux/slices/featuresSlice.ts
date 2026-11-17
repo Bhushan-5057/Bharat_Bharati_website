@@ -1,15 +1,36 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import { getAllFeatures } from "@/store/api/api";
+import { getImageSource } from "@/app/lib/uilts";
 
-export const fetchFeatures = createAsyncThunk(
+export interface Feature {
+  id: number | string;
+  title: string;
+  description?: string;
+  file_name?: string;
+  url?: string;
+  cloudinary_url?: string;
+  imageUrl?: string;
+  creator?: { id?: number | string; name?: string };
+}
+
+const normalizeFeature = (feature: any, index = 0): Feature => ({
+  ...feature,
+  id: feature?.id ?? feature?.service_id ?? feature?.serviceId ?? `feature-${index + 1}`,
+  title: feature?.title ?? feature?.name ?? `Feature ${index + 1}`,
+  description: feature?.description ?? "",
+  imageUrl: getImageSource(feature),
+});
+
+export const fetchFeatures = createAsyncThunk<Feature[]>(
   "features/fetchAll",
   async () => {
-    return await getAllFeatures();
+    const response = await getAllFeatures();
+    return response.map(normalizeFeature);
   }
 );
 
 interface FeatureState {
-  features: any[];
+  features: Feature[];
   loading: boolean;
   error: string | null;
 }
@@ -30,7 +51,7 @@ const featuresSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchFeatures.fulfilled, (state, action) => {
+      .addCase(fetchFeatures.fulfilled, (state, action: PayloadAction<Feature[]>) => {
         state.loading = false;
         state.features = action.payload;
       })

@@ -1,74 +1,64 @@
 import { IMAGES } from "@/app/lib/uilts";
 import Image from "next/image";
+import Reveal from "@/app/ui/Reveal";
+import SectionHeading from "@/app/ui/SectionHeading";
 
 export default function EkBhartiSection() {
   return (
-  <section
-  className="bg-[linear-gradient(90deg,#ffffff_0%,#f5f9ff_50%,#e6f0ff_100%)] py-12 px-4 md:px-12"
-  style={{ fontFamily: 'var(--font-jost)' }}
->
-  <div className="max-w-7xl mx-auto">
-
-    <div className="mb-6 text-center md:text-left">
-      <h3 className="text-sm sm:text-base md:text-[1rem] font-semibold text-[#0040A0] uppercase tracking-wide mb-4">
-        BHARAT BHARTI
-      </h3>
-      <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[2rem] font-bold text-[#D62828]">
-        EK BHARAT, SHRESHTHA BHARAT
-      </h2>
-      <div
-        className="w-24 h-1 mt-2 mx-auto md:mx-0 rounded-full"
-        style={{
-          background: "linear-gradient(to right, #FF9933, #FFFFFF, #138808)",
-        }}
-      ></div>
-    </div>
-
-    <div className="grid md:grid-cols-[40%_60%] gap-6 items-start">
-
-      <div className="flex justify-center md:justify-start">
-        <Image
-          src={IMAGES.Ek_Bharat}
-          alt="Ek Bharat Shreshtha Bharat"
-          width={370}
-          height={247}
-          className="rounded-lg shadow-md object-contain"
+    <section className="section-shell overflow-hidden bg-cream">
+      <div className="container-trust">
+        <SectionHeading
+          align="left"
+          eyebrow="BHARAT BHARTI"
+          title="EK BHARAT, SHRESHTHA BHARAT"
         />
-      </div>
-      <div className="grid md:grid-cols-2 gap-4">
-        <div className="space-y-3">
-          <p className="text-[20px] sm:text-[20px] text-[#5E6FA6] leading-[1.8]">
-            The{" "}
-            <span className="font-semibold text-[#004080]">Ek Bharat, Shreshtha Bharat</span>{" "}
-            programme of the Government of India is making great efforts to
-            strengthen the concept of{" "}
-            <span className="text-red-600 font-semibold">Rashtriya Ekatmta</span>,
-            which was started by{" "}
-            <span className="font-bold text-[#1a1a1a]">Bharat Bharti</span> in 2005.
-          </p>
-          <p className="text-[20px] sm:text-[20px] text-[#5E6FA6] leading-[1.8]">
-            To realize the{" "}
-            <span className="font-bold text-[#1a1a1a]">‘New India One India’</span> vision of the{" "}
-            <span className="font-bold text-[#1a1a1a]">Hon’ble PM Shri Narendra Modi</span>,
-            a national-level mass movement is required.
-          </p>
-        </div>
 
-        <div className="space-y-3">
-          <p className="text-[20px] sm:text-[20px] text-[#5E6FA6] leading-[1.8]">
-            <span className="font-bold text-[#1a1a1a]">Bharat Bharti</span> was started in 2005. Registered as a Trust in{" "}
-            <span className="font-bold text-[#1a1a1a]">2010</span>.
-          </p>
-          <p className="text-[20px] sm:text-[20px] text-[#5E6FA6] leading-[1.8]">
-            <span className="font-bold text-[#1a1a1a]">Hon’ble PM Shri Narendra Modi</span> blessed the Bharat Bharti program in{" "}
-            <span className="font-bold text-[#1a1a1a]">2011</span> when he was the{" "}
-            <span className="font-bold text-[#1a1a1a]">Chief Minister of Gujarat</span>.
-          </p>
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <Reveal>
+            <div className="img-frame aspect-[4/3] w-full">
+              <Image
+                src={IMAGES.Ek_Bharat}
+                alt="Ek Bharat Shreshtha Bharat"
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="space-y-5">
+            <p className="text-[1.05rem] leading-[1.8] text-muted">
+              The{" "}
+              <span className="font-semibold text-navy">
+                Ek Bharat, Shreshtha Bharat
+              </span>{" "}
+              programme of the Government of India is making great efforts to
+              strengthen the concept of{" "}
+              <span className="font-semibold text-crimson">Rashtriya Ekatmta</span>,
+              which was started by{" "}
+              <span className="font-semibold text-ink">Bharat Bharti</span> in 2005.
+            </p>
+            <p className="text-[1.05rem] leading-[1.8] text-muted">
+              To realize the{" "}
+              <span className="font-semibold text-ink">‘New India One India’</span>{" "}
+              vision of the{" "}
+              <span className="font-semibold text-ink">Hon’ble PM Shri Narendra Modi</span>,
+              a national-level mass movement is required.
+            </p>
+            <p className="text-[1.05rem] leading-[1.8] text-muted">
+              <span className="font-semibold text-ink">Bharat Bharti</span> was
+              started in 2005. Registered as a Trust in{" "}
+              <span className="font-semibold text-ink">2010</span>.
+            </p>
+            <p className="text-[1.05rem] leading-[1.8] text-muted">
+              <span className="font-semibold text-ink">Hon’ble PM Shri Narendra Modi</span>{" "}
+              blessed the Bharat Bharti program in{" "}
+              <span className="font-semibold text-ink">2011</span> when he was the{" "}
+              <span className="font-semibold text-ink">Chief Minister of Gujarat</span>.
+            </p>
+          </Reveal>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
+    </section>
   );
 }

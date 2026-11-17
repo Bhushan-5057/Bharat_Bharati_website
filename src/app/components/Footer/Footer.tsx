@@ -1,243 +1,197 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Instagram, Youtube, Twitter } from "lucide-react";
-import { useDispatch, useSelector } from "react-redux";
+import {
+  Facebook,
+  Instagram,
+  Youtube,
+  Twitter,
+  MapPin,
+  ArrowRight,
+  HeartHandshake,
+  Mail,
+} from "lucide-react";
 import { IMAGES } from "@/app/lib/uilts";
-import { AppDispatch, RootState } from "@/store/redux/store";
-import { fetchMembers, Member } from "@/store/redux/slices/membersSlice";
 
-const splitMembers = (members: Member[]) => {
-  const middle = Math.ceil(members.length / 2);
-  return [members.slice(0, middle), members.slice(middle)];
-};
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/aboutUs" },
+  { label: "Achievements", href: "/achievements" },
+  { label: "Events", href: "/events" },
+  { label: "Activities", href: "/activities" },
+  { label: "Blogs", href: "/blogs" },
+];
 
-const normalizeCategory = (category: string) =>
-  category.toLowerCase().replace(/\s+/g, " ").trim();
+const moreLinks = [
+  { label: "Gallery", href: "/gallery/photos" },
+  { label: "Videos", href: "/gallery/videos" },
+  { label: "Donation", href: "/donation" },
+  { label: "Contact Us", href: "/contact-us" },
+  { label: "Our Vision", href: "/aboutUs" },
+];
 
-const getMemberCategoryKey = (category: string) => {
-  const normalizedCategory = normalizeCategory(category);
+const topCities = [
+  { label: "Pune", href: "/cities/pune" },
+  { label: "Mumbai", href: "/cities/mumbai" },
+  { label: "Ahmedabad", href: "/cities/ahmedabad" },
+  { label: "Surat", href: "/cities/surat" },
+  { label: "Jaipur", href: "/cities/jaipur" },
+  { label: "Delhi", href: "/cities/delhi" },
+];
 
-  if (
-    normalizedCategory.includes("national core") &&
-    (normalizedCategory.includes("commitee") ||
-      normalizedCategory.includes("committee"))
-  ) {
-    return "national core commitee";
-  }
-
-  if (
-    normalizedCategory.includes("national excutive") ||
-    normalizedCategory.includes("national executive")
-  ) {
-    return "national excutive council";
-  }
-
-  return normalizedCategory || "members";
-};
-
-const orderedCategoryLabels: Record<string, string> = {
-  "national core commitee": "National Core Committee",
-  "national excutive council": "National Executive Council",
-};
-
-const MembersCategory = ({
-  category,
-  members,
-}: {
-  category: string;
-  members: Member[];
-}) => {
-  const [leftMembers, rightMembers] = splitMembers(members);
-
-  return (
-    <div className="mb-12 last:mb-16">
-      <h3 className="text-3xl md:text-4xl font-bold text-yellow-400 mb-6 inline-block border-b-2 border-[#ffc107] pb-1">
-        {category}
-      </h3>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 justify-center text-left mt-4">
-        {[leftMembers, rightMembers].map((columnMembers, columnIndex) => (
-          <ul key={columnIndex} className="space-y-2 break-words">
-            {columnMembers.map((item) => (
-              <li
-                key={item.id}
-                className="mb-5 text-[20px] font-semibold break-words"
-              >
-                <span className="text-[#ffc107]">{"\u25B6"}</span> {item.name}
-                {item.designation && (
-                  <span className="text-[#ffc107]"> - {item.designation}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
-  );
-};
+const socialLinks = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/story.php?story_fbid=570215739440242&id=100093554624944&mibextid=wwXIfr&rdid=94mYTmXOvooaQYwS",
+    icon: Facebook,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/reel/DJMGl1HsIed/?igsh=MTdkYzVnZmRwbW1kcA%3D%3D",
+    icon: Instagram,
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/channel/UCarpJaJuz_c7pDGJFkZx_9Q",
+    icon: Youtube,
+  },
+  {
+    label: "X",
+    href: "https://x.com/bharat_bha92619",
+    icon: Twitter,
+  },
+];
 
 export default function Footer() {
-  const dispatch = useDispatch<AppDispatch>();
-  const { members, loading, error } = useSelector(
-    (state: RootState) => state.members
-  );
-
-  useEffect(() => {
-    dispatch(fetchMembers());
-  }, [dispatch]);
-
-  const membersByCategory = useMemo(() => {
-    return members.reduce<Record<string, Member[]>>((groupedMembers, member) => {
-      const categoryKey = getMemberCategoryKey(member.category || "Members");
-      groupedMembers[categoryKey] = groupedMembers[categoryKey] ?? [];
-      groupedMembers[categoryKey].push(member);
-      return groupedMembers;
-    }, {});
-  }, [members]);
-
-const memberCategories = useMemo(() => {
-  const categoryOrder = [
-    "national core commitee",
-    "national excutive council",
-  ];
-
-  return Object.entries(membersByCategory)
-    .sort(([a], [b]) => {
-      return categoryOrder.indexOf(a) - categoryOrder.indexOf(b);
-    })
-    .map(([categoryKey, members]) => ({
-      category:
-        orderedCategoryLabels[categoryKey] || categoryKey,
-      members,
-    }));
-}, [membersByCategory]);
-
   return (
-    <footer style={{ fontFamily: "var(--font-jost)" }}>
-      <div
-        className="w-full text-white bg-cover bg-center relative"
-        style={{ backgroundImage: `url(${IMAGES.Footer})` }}
-      >
-        <div className="absolute inset-0 bg-black/80 z-0"></div>
+    <footer className="w-full text-white">
+      <div className="bg-navy-deep">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-14 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-[1.4fr_0.8fr_0.8fr_0.9fr]">
+            <div>
+              <Link href="/" className="inline-flex rounded-xl bg-white p-3">
+                <span className="block w-44 md:w-52">
+                  <Image
+                    src={IMAGES.LOGO1}
+                    alt="Bharat Bharati Trust"
+                    width={220}
+                    height={70}
+                    className="h-auto w-full"
+                  />
+                </span>
+              </Link>
 
-        <div
-          className="relative z-10 w-full max-w-7xl mx-auto px-4 py-12 text-center"
-          style={{
-            fontFamily: "var(--font-jost)",
-            fontSize: "20px",
-            letterSpacing: "0.1em",
-            margin: "20px auto",
-          }}
-        >
-          {loading ? (
-            <p className="mb-16 text-[20px] font-semibold text-white">
-              Loading members...
-            </p>
-          ) : error ? (
-            <p className="mb-16 text-[20px] font-semibold text-white">
-              Members are not available right now.
-            </p>
-          ) : memberCategories.length === 0 ? (
-            <p className="mb-16 text-[20px] font-semibold text-white">
-              No members found.
-            </p>
-          ) : (
-            memberCategories.map(({ category, members: categoryMembers }) => (
-              <MembersCategory
-                key={category}
-                category={category}
-                members={categoryMembers}
-              />
-            ))
-          )}
+              <p className="mt-5 max-w-md text-sm leading-7 text-white/80 md:text-[15px]">
+                Bharat Bharati is a people-first platform dedicated to national unity,
+                cultural pride, and community development across India.
+              </p>
+
+              <div className="mt-5 space-y-3 text-sm text-white/80">
+                <p className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <span>Bharat Bharti Trust, India</span>
+                </p>
+                <p className="flex items-start gap-3">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <span>Serving communities through unity, culture, and service.</span>
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-[0.16em] !text-gold">
+                Quick Links
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                {quickLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href} className="group inline-flex items-center gap-2 hover:text-white">
+                      <ArrowRight className="h-3.5 w-3.5 text-gold transition group-hover:translate-x-1" />
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-[0.16em] !text-gold">
+                More
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                {moreLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href} className="group inline-flex items-center gap-2 hover:text-white">
+                      <ArrowRight className="h-3.5 w-3.5 text-gold transition group-hover:translate-x-1" />
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-bold uppercase tracking-[0.16em] !text-gold">
+                Our Presence
+              </h3>
+              <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 text-sm text-white/80">
+                {topCities.map((city) => (
+                  <li key={city.label}>
+                    <Link href={city.href} className="inline-flex items-center gap-2 hover:text-white">
+                      <span className="h-1.5 w-1.5 rounded-full bg-green-trust" />
+                      {city.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <Link href="/donation" className="btn btn-secondary mt-6 !min-h-10 !px-5 text-sm">
+                <HeartHandshake className="h-4 w-4" />
+                Donate Now
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-7 md:flex-row">
+            <div className="flex items-center gap-3">
+              <img src={IMAGES.THK} alt="Thank You" className="h-10 w-auto object-contain opacity-95" />
+              <p className="text-sm font-semibold tracking-[0.18em]">
+                <span className="text-saffron">Vande</span>{" "}
+                <span className="text-green-trust">Mataram</span>
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="rounded-full border border-white/15 bg-white/5 p-2.5 transition hover:-translate-y-0.5 hover:bg-white/10"
+                >
+                  <Icon size={18} />
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div
-        className="text-center py-16 border-t border-white/20"
-        style={{ background: "linear-gradient(135deg, #063a75, #032047)" }}
-      >
-        <img
-          src={IMAGES.THK}
-          alt="Thank You"
-          className="w-full max-w-md mx-auto object-contain"
-        />
-
-        <h4 className="text-lg font-extrabold tracking-widest italic mb-6 mt-4">
-          <span style={{ color: "#ff9b05" }}>Vande</span>{" "}
-          <span style={{ color: "#2eec08" }}>Mataram</span>
-        </h4>
-
-        <div className="mb-10">
-          <Image
-            src={IMAGES.LOGO1}
-            alt="Bharat Bharati Logo"
-            width={300}
-            height={80}
-            className="mx-auto bg-white p-2"
-          />
-        </div>
-
-        <div className="mb-10">
-          <Link
-            href="/donation"
-            className="inline-block bg-[#ffc107] text-[#032047] font-bold px-8 py-3 rounded-full text-lg shadow-md hover:bg-yellow-500 hover:scale-105 transition-transform duration-300"
-          >
-            Donate Now
-          </Link>
-        </div>
-
-        <div className="flex gap-8 justify-center text-white">
-          <Link
-            href="https://www.facebook.com/story.php?story_fbid=570215739440242&id=100093554624944&mibextid=wwXIfr&rdid=94mYTmXOvooaQYwS"
-            target="_blank"
-            className="hover:text-blue-400 transition"
-          >
-            <Facebook size={28} />
-          </Link>
-          <Link
-            href="https://www.instagram.com/reel/DJMGl1HsIed/?igsh=MTdkYzVnZmRwbW1kcA%3D%3D"
-            target="_blank"
-            className="hover:text-pink-400 transition"
-          >
-            <Instagram size={28} />
-          </Link>
-          <Link
-            href="https://www.youtube.com/channel/UCarpJaJuz_c7pDGJFkZx_9Q"
-            target="_blank"
-            className="hover:text-red-500 transition"
-          >
-            <Youtube size={28} />
-          </Link>
-          <Link
-            href="https://x.com/bharat_bha92619"
-            target="_blank"
-            className="hover:text-sky-400 transition"
-          >
-            <Twitter size={28} />
-          </Link>
-        </div>
-      </div>
-
-      <div className="bg-[#012146] py-4 text-xs lg:text-sm md:text-sm">
-        <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-3 px-6">
-          <p className="text-gray-300">
-            &copy; {new Date().getFullYear()} Bharat Bharti. All Rights
-            Reserved.{" "}
-            <Link href="/" className="underline hover:text-white">
-              Home
-            </Link>
+      <div className="bg-[#041c33] py-3.5 text-xs text-white/70 md:text-sm">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:px-6 lg:flex-row lg:px-8">
+          <p>
+            &copy; {new Date().getFullYear()} Bharat Bharti. All Rights Reserved.
           </p>
-          <p className="text-gray-400 text-center md:text-right">
-            Designed & Developed by{" "}
+          <p className="text-center lg:text-right">
+            Designed &amp; Developed by{" "}
             <a
               href="https://koliinfotech.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white font-medium"
+              className="font-medium text-white/90 hover:text-white"
             >
               Koliinfotech
             </a>

@@ -10,6 +10,7 @@ export default function IndianFlagLoader() {
         alt="Ashoka Chakra"
         width={200}
         height={200}
+        priority
         className="chakra-img"
       />
     </div>

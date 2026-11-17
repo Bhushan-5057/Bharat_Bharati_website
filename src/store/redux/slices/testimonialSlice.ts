@@ -1,16 +1,45 @@
 // store/redux/slices/testimonialSlice.ts
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import { getAllTestimonials } from "@/store/api/api";
+import { getImageSource } from "@/app/lib/uilts";
 
-export const fetchTestimonials = createAsyncThunk(
+export interface OfficeBearer {
+  id: number | string;
+  title: string;
+  designation?: string;
+  quotes?: string;
+  data?: unknown;
+  file_name?: string;
+  cloudinary_url?: string;
+  imageUrl?: string;
+  twitter?: string;
+  facebook?: string;
+  gmail?: string;
+}
+
+const normalizeOfficeBearer = (item: any, index = 0): OfficeBearer => {
+  const title = String(item?.title ?? item?.name ?? `Office Bearer ${index + 1}`).trim();
+
+  return {
+    ...item,
+    id: item?.id ?? item?.office_bearer_id ?? item?.officeBearerId ?? `${title}-${index + 1}`,
+    title,
+    designation: item?.designation ?? "",
+    quotes: item?.quotes ?? item?.quote ?? "",
+    imageUrl: getImageSource(item),
+  };
+};
+
+export const fetchTestimonials = createAsyncThunk<OfficeBearer[]>(
   "testimonials/fetchAll",
   async () => {
-    return await getAllTestimonials();
+    const response = await getAllTestimonials();
+    return response.map(normalizeOfficeBearer);
   }
 );
 
 interface TestimonialState {
-  testimonials: any[];
+  testimonials: OfficeBearer[];
   loading: boolean;
   error: string | null;
 }
@@ -31,7 +60,7 @@ const testimonialSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchTestimonials.fulfilled, (state, action) => {
+      .addCase(fetchTestimonials.fulfilled, (state, action: PayloadAction<OfficeBearer[]>) => {
         state.loading = false;
         state.testimonials = action.payload;
       })

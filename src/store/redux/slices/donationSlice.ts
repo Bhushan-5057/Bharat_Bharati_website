@@ -1,17 +1,36 @@
 import { getAllDonations } from "@/store/api/api";
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { getImageSource } from "@/app/lib/uilts";
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 
 
 export interface Donation {
-  id: number;
-  account_holder_name: string;
-  account_number: string;
-  bank_name: string;
-  ifsc_code: string;
-  upi_id: string;
-  file_name: string;
-  data: string;
+  id: number | string;
+  account_holder_name?: string;
+  account_number?: string;
+  bank_name?: string;
+  ifsc_code?: string;
+  upi_id?: string;
+  file_name?: string;
+  cloudinary_url?: string;
+  data?: unknown;
+  imageUrl?: string;
 }
+
+const normalizeDonation = (donation: any, index = 0): Donation => ({
+  ...donation,
+  id: donation?.id ?? donation?.donation_id ?? donation?.donationId ?? `donation-${index + 1}`,
+  account_holder_name:
+    donation?.account_holder_name ?? donation?.accountHolderName ?? donation?.account_holder ?? "",
+  account_number:
+    donation?.account_number ?? donation?.accountNumber ?? "",
+  bank_name:
+    donation?.bank_name ?? donation?.bankName ?? "",
+  ifsc_code:
+    donation?.ifsc_code ?? donation?.ifscCode ?? "",
+  upi_id:
+    donation?.upi_id ?? donation?.upiId ?? "",
+  imageUrl: getImageSource(donation),
+});
 
 interface DonationState {
   donations: Donation[];
@@ -25,9 +44,9 @@ const initialState: DonationState = {
   error: null,
 };
 
-export const fetchDonations = createAsyncThunk("donations/fetchAll", async () => {
+export const fetchDonations = createAsyncThunk<Donation[]>("donations/fetchAll", async () => {
   const data = await getAllDonations();
-  return data;
+  return data.map(normalizeDonation);
 });
 
 const donationSlice = createSlice({
@@ -40,7 +59,7 @@ const donationSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchDonations.fulfilled, (state, action) => {
+      .addCase(fetchDonations.fulfilled, (state, action: PayloadAction<Donation[]>) => {
         state.loading = false;
         state.donations = action.payload;
       })

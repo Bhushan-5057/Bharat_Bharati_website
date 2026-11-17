@@ -1,13 +1,8 @@
 import { getAllCities } from "@/store/api/api";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-interface City {
-  id: number;
-  name: string;
-}
-
 interface CityState {
-  cities: City[];
+  cities: any[];
   loading: boolean;
   error: string | null;
 }
@@ -20,7 +15,7 @@ const initialState: CityState = {
 
 export const fetchCities = createAsyncThunk("cities/fetchAll", async () => {
   const data = await getAllCities();
-  return data;
+  return Array.isArray(data) ? data : [];
 });
 
 const citySlice = createSlice({

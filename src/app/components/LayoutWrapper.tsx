@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Header from "./header/Header";
 import Footer from "./Footer/Footer";
+import SocialIcons from "./SocialIcons/SocialIcons";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const [isNotFound, setIsNotFound] = useState(false);
@@ -13,13 +14,19 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   }, [children]);
 
   if (isNotFound) {
-    return <>{children}</>; 
+    return <>{children}</>;
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col bg-cream">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <Header />
-      <main className="flex-grow">{children}</main>
+      <main id="main-content" className="flex-grow">
+        {children}
+      </main>
+      <SocialIcons />
       <Footer />
     </div>
   );

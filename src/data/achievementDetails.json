@@ -1,0 +1,46 @@
+{
+  "hero": {
+    "subtitle": "OUR ACHIEVEMENTS",
+    "fallbackTitle": "Achievement",
+    "fallbackDescription": "Bharat Bharti works through community support, donations, cultural programmes and public service that help people grow with knowledge, values and cultural awareness."
+  },
+
+  "introduction": {
+    "eyebrow": "OUR WORK",
+    "title": "Strengthening Communities & Values",
+    "paragraphs": [
+      "Each achievement reflects a part of Bharat Bharti's work in service, culture and social responsibility.",
+      "Our efforts are directed towards creating better opportunities for communities and supporting people in their journey towards dignity and shared growth.",
+      "We believe that a strong foundation of service and values helps people become confident, responsible and capable citizens who can contribute positively to the nation."
+    ]
+  },
+
+  "focusAreas": {
+    "eyebrow": "OUR FOCUS",
+    "title": "Areas of Impact",
+    "items": [
+      {
+        "title": "Community Support",
+        "description": "Helping people and local efforts through donations, care and practical assistance."
+      },
+      {
+        "title": "Public Service",
+        "description": "Contributing towards a better environment for families, students and communities."
+      },
+      {
+        "title": "Culture & Heritage",
+        "description": "Encouraging people to understand India's rich cultural traditions and heritage."
+      },
+      {
+        "title": "Character Building",
+        "description": "Promoting discipline, responsibility, confidence and positive values."
+      }
+    ]
+  },
+
+  "otherRecords": {
+    "eyebrow": "EXPLORE MORE",
+    "title": "Other Achievements",
+    "description": "Explore other achievements from Bharat Bharti's work."
+  }
+}

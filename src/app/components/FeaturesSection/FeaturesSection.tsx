@@ -4,13 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState, AppDispatch } from "@/store/redux/store";
 import { fetchFeatures } from "@/store/redux/slices/featuresSlice";
+import SectionHeading from "@/app/ui/SectionHeading";
 
 export default function FeaturesSection() {
   const dispatch = useDispatch<AppDispatch>();
-  const { features, loading, error } = useSelector(
-    (state: RootState) => state.features
-  );
-
+  const { features, loading, error } = useSelector((state: RootState) => state.features);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isDown, setIsDown] = useState(false);
   const [startX, setStartX] = useState(0);
@@ -20,8 +18,6 @@ export default function FeaturesSection() {
     dispatch(fetchFeatures());
   }, [dispatch]);
 
-  const skeletonArray = Array(4).fill(0);
-
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!scrollRef.current) return;
     setIsDown(true);
@@ -29,88 +25,71 @@ export default function FeaturesSection() {
     setScrollLeft(scrollRef.current.scrollLeft);
   };
 
-  const handleMouseLeave = () => setIsDown(false);
-  const handleMouseUp = () => setIsDown(false);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDown || !scrollRef.current) return;
-    e.preventDefault();
-    const x = e.pageX - scrollRef.current.offsetLeft;
-    const walk = (x - startX) * 1;
-    scrollRef.current.scrollLeft = scrollLeft - walk;
-  };
+  const FeatureCard = ({ feature }: { feature: any }) => (
+    <article className="card-trust h-full p-6">
+      <div className="mb-4 h-14 w-14">
+        {feature.imageUrl ? (
+          <img
+            src={feature.imageUrl}
+            alt=""
+            className="h-14 w-14 object-contain"
+          />
+        ) : (
+          <div className="h-14 w-14 rounded-full bg-cream-dark" />
+        )}
+      </div>
+      <h3 className="mb-2 text-lg font-semibold text-ink">{feature.title}</h3>
+      <p className="whitespace-pre-wrap break-words leading-7 text-muted">{feature.description}</p>
+    </article>
+  );
 
   return (
-    <section
-      className="py-12 px-4 max-w-7xl mx-auto"
-      style={{ fontFamily: "var(--font-jost)" }}
-    >
-      <h2 className="text-3xl md:text-4xl font-bold text-center mb-10 relative text-black">
-        Serving the Nation with Pride
-        <span
-          className="absolute left-1/2 block h-1 w-48 rounded-full -translate-x-1/2"
-          style={{
-            bottom: "-0.5rem",
-            background: "linear-gradient(to right, #FF9933, #FFFFFF, #138808)",
-          }}
-        ></span>
-      </h2>
+    <section className="section-shell bg-white">
+      <div className="container-trust">
+        <SectionHeading title="Serving the Nation with Pride" />
 
-      {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {skeletonArray.map((_, idx) => (
-            <div
-              key={idx}
-              className="p-6 rounded-lg shadow-sm animate-pulse bg-white"
-            >
-              <div className="mb-4 w-16 h-16 bg-gray-300 rounded-full"></div>
-              <div className="h-6 w-3/4 bg-gray-300 rounded mb-2"></div>
-              <div className="h-4 w-full bg-gray-300 rounded"></div>
-            </div>
-          ))}
-        </div>
-      ) : error ? (
-        <p className="text-center py-10 text-red-500">{error}</p>
-      ) : features.length <= 4 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              className="p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 bg-white"
-            >
-              <div
-                className="mb-4 w-16 h-16"
-                dangerouslySetInnerHTML={{ __html: atob(feature.data) }}
-              ></div>
-              <h3 className="font-semibold text-lg mb-2 text-black">{feature.title}</h3>
-              <p className="text-black">{feature.description}</p>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div
-          ref={scrollRef}
-          className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-hide cursor-grab active:cursor-grabbing"
-          onMouseDown={handleMouseDown}
-          onMouseLeave={handleMouseLeave}
-          onMouseUp={handleMouseUp}
-          onMouseMove={handleMouseMove}
-        >
-          {features.map((feature, index) => (
-            <div
-              key={index}
-              className="snap-center flex-shrink-0 w-full md:w-[48%] max-w-sm p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300 bg-white"
-            >
-              <div
-                className="mb-4 w-16 h-16"
-                dangerouslySetInnerHTML={{ __html: atob(feature.data) }}
-              ></div>
-              <h3 className="font-semibold text-lg mb-2 text-black">{feature.title}</h3>
-              <p className="text-black">{feature.description}</p>
-            </div>
-          ))}
-        </div>
-      )}
+        {loading ? (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {Array(4)
+              .fill(0)
+              .map((_, idx) => (
+                <div key={idx} className="card-trust animate-pulse p-6">
+                  <div className="mb-4 h-14 w-14 rounded-full bg-stone-200" />
+                  <div className="mb-2 h-6 w-3/4 rounded bg-stone-200" />
+                  <div className="h-4 w-full rounded bg-stone-200" />
+                </div>
+              ))}
+          </div>
+        ) : error ? (
+          <p className="py-10 text-center text-crimson">{error}</p>
+        ) : features.length <= 4 ? (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {features.map((feature, index) => (
+              <FeatureCard key={feature.id ?? index} feature={feature} />
+            ))}
+          </div>
+        ) : (
+          <div
+            ref={scrollRef}
+            className="scrollbar-hide flex cursor-grab gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory active:cursor-grabbing"
+            onMouseDown={handleMouseDown}
+            onMouseLeave={() => setIsDown(false)}
+            onMouseUp={() => setIsDown(false)}
+            onMouseMove={(e) => {
+              if (!isDown || !scrollRef.current) return;
+              e.preventDefault();
+              const x = e.pageX - scrollRef.current.offsetLeft;
+              scrollRef.current.scrollLeft = scrollLeft - (x - startX);
+            }}
+          >
+            {features.map((feature, index) => (
+              <div key={feature.id ?? index} className="w-full max-w-sm shrink-0 snap-center md:w-[48%]">
+                <FeatureCard feature={feature} />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

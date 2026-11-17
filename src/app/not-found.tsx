@@ -1,13 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 import { IMAGES } from "./lib/uilts";
 
 export default function NotFound() {
   return (
     <div
       data-not-found
-      className="flex flex-col items-center justify-center min-h-screen bg-gray-50 text-center p-6"
+      className="flex min-h-screen flex-col items-center justify-center bg-cream p-6 text-center"
     >
-      {/* Logo on top */}
       <Image
         src={IMAGES.LOGO1}
         alt="Bharat Bharati Logo"
@@ -16,30 +16,22 @@ export default function NotFound() {
         className="mb-4"
         priority
       />
-
       <div
-        className="w-28 h-1 mb-6 rounded-full"
+        className="mx-auto mt-4 h-1 w-24 rounded-full"
         style={{
-          background: "linear-gradient(to right, #FF9933, #FFFFFF, #138808)",
+          background:
+            "linear-gradient(to right, #FF9933, #FFFFFF, #138808)",
         }}
-      ></div>
-
-      <h1 className="text-5xl md:text-4xl font-extrabold text-[#b22222] mb-4">
-        This Page Does Not Exist
-      </h1>
-      <p className="text-base md:text-lg text-gray-700 mb-8 max-w-xl leading-relaxed">
-        The page you are trying to reach is not available or may have been
-        moved. Please check the URL or return to the official{" "}
-        <span className="font-semibold">Bharat Bharati Trust</span> homepage.
+      />
+      <h1 className="heading-page mb-4">This Page Does Not Exist</h1>
+      <p className="mb-8 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+        The page you are trying to reach is not available or may have been moved. Please check
+        the URL or return to the official{" "}
+        <span className="font-semibold text-ink">Bharat Bharati Trust</span> homepage.
       </p>
-
-      {/* Action button */}
-      <a
-        href="/"
-        className="px-8 py-3 bg-[#b22222] text-white font-semibold rounded-lg shadow-md hover:bg-[#8b1a1a] transition"
-      >
+      <Link href="/" className="btn btn-primary">
         Back to Home
-      </a>
+      </Link>
     </div>
   );
 }

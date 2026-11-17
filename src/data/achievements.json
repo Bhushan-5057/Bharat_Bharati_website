@@ -1,0 +1,66 @@
+{
+  "hero": {
+    "subtitle": "BHARAT BHARTI",
+    "title": "Our Achievements",
+    "description": "Bharat Bharti documents the trust's work across community support, donations, cultural initiatives and public service that help build a stronger, united and culturally aware India."
+  },
+
+  "journey": {
+    "eyebrow": "OUR JOURNEY",
+    "title": "Service & Social Impact",
+    "description": "Our journey is guided by the belief that shared effort, responsible citizenship and cultural awareness are strong foundations for a united society."
+  },
+
+  "commitment": {
+    "eyebrow": "OUR COMMITMENT",
+    "title": "Our Achievements",
+    "paragraphs": [
+      "Bharat Bharti believes that meaningful change grows from service, cultural awareness and a sense of responsibility towards society and the nation.",
+      "Our achievements include community support, donations, cultural programmes and other trust activities that help people participate with confidence, discipline and social commitment.",
+      "We remain committed to strengthening both practical support and cultural understanding so communities can grow with dignity and a shared national purpose."
+    ],
+    "highlights": [
+      {
+        "title": "Community Support",
+        "description": "Supporting people and local efforts through service, donations and care."
+      },
+      {
+        "title": "Culture",
+        "description": "Helping communities understand and celebrate India's rich cultural heritage."
+      },
+      {
+        "title": "Nation Building",
+        "description": "Encouraging unity, responsibility and a shared national identity."
+      },
+      {
+        "title": "Social Responsibility",
+        "description": "Developing responsible citizens who contribute positively to society."
+      }
+    ]
+  },
+
+  "records": {
+    "eyebrow": "OUR WORK",
+    "title": "Achievements We Share",
+    "description": "These records reflect the trust's activities, support and accomplishments across communities.",
+    "imageTitle": "Service, Culture & Heritage",
+    "content": [
+      "We are committed to supporting communities through practical help as well as cultural and social awareness.",
+      "True public service is not limited to a single programme. It grows through continued care, participation and respect for people.",
+      "Bharat Bharti works so that communities receive support along with knowledge of India's culture and heritage.",
+      "Through these efforts, we aim to create spaces where service, culture and national unity grow together."
+    ]
+  },
+
+  "otherAchievements": {
+    "eyebrow": "EXPLORE MORE",
+    "title": "More Achievements",
+    "description": "Browse other achievements from Bharat Bharti's work across communities, education, culture and service."
+  },
+
+  "gallery": {
+    "eyebrow": "MOMENTS & MEMORIES",
+    "title": "Our Achievement Gallery",
+    "description": "A collection of moments that reflect our community work, support and commitment towards building a stronger society."
+  }
+}

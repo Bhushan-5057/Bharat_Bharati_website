@@ -1,0 +1,144 @@
+{
+  "hero": {
+    "subtitle": "BHARAT BHARTI",
+    "title": "Our Presence",
+    "description": "Bharat Bharti brings people together across cities through education, cultural exchange, seva, and a shared commitment to national unity and inclusive growth."
+  },
+  "cities": [
+    {
+      "slug": "pune",
+      "state": "Maharashtra",
+      "title": "Pune",
+      "subtitle": "A growing hub of education and civic engagement",
+      "description": "Pune is one of the key centres of Bharat Bharti’s grassroots activity, where community-led programmes and educational outreach help build stronger civic participation and awareness.",
+      "image": "/assets/images/2.webp",
+      "stats": [
+        { "label": "Community Initiatives", "value": "24+" },
+        { "label": "School Outreach", "value": "12" },
+        { "label": "Volunteer Drives", "value": "8" }
+      ],
+      "highlights": [
+        "Young leadership and student engagement",
+        "National integration workshops",
+        "Community service and awareness campaigns"
+      ],
+      "story": [
+        "In Pune, Bharat Bharti focuses on connecting youth and families to the values of unity, discipline, and social responsibility.",
+        "Our work in the city blends educational support with cultural gatherings and local action, creating a space where communities can come together around common purpose."
+      ],
+      "gallery": [
+        "/assets/images/5.webp",
+        "/assets/images/8.webp",
+        "/assets/images/9.webp"
+      ]
+    },
+    {
+      "slug": "mumbai",
+      "state": "Maharashtra",
+      "title": "Mumbai",
+      "subtitle": "A vibrant city for culture, service, and public awareness",
+      "description": "Mumbai’s diversity makes it a powerful setting for Bharat Bharti’s outreach programmes, bringing together people from many backgrounds in service of a common national identity.",
+      "image": "/assets/images/10.webp",
+      "stats": [
+        { "label": "Awareness Campaigns", "value": "18+" },
+        { "label": "Cultural Events", "value": "9" },
+        { "label": "Youth Sessions", "value": "14" }
+      ],
+      "highlights": [
+        "Urban social outreach",
+        "Festival and heritage programmes",
+        "Youth and volunteer mobilization"
+      ],
+      "story": [
+        "From coordination with local networks to cultural celebrations, Mumbai’s city programmes highlight Bharat Bharti’s commitment to connecting people through action and belonging.",
+        "By engaging with students, professionals, and families, the city chapter amplifies the message that diversity strengthens the nation when rooted in mutual respect."
+      ],
+      "gallery": [
+        "/assets/images/13.webp",
+        "/assets/images/16.webp",
+        "/assets/images/20.webp"
+      ]
+    },
+    {
+      "slug": "ahmedabad",
+      "state": "Gujarat",
+      "title": "Ahmedabad",
+      "subtitle": "Tradition and progress in one living city",
+      "description": "Ahmedabad represents the blend of heritage, enterprise, and public service. Bharat Bharti’s work here creates opportunities for cultural appreciation and community action.",
+      "image": "/assets/images/27.webp",
+      "stats": [
+        { "label": "Community Connects", "value": "22+" },
+        { "label": "Heritage Sessions", "value": "11" },
+        { "label": "Volunteer Groups", "value": "7" }
+      ],
+      "highlights": [
+        "Heritage and civic identity",
+        "Education for youth leadership",
+        "People-first social engagement"
+      ],
+      "story": [
+        "Ahmedabad’s location and cultural richness make it an ideal platform to carry forward values of inclusion, unity, and public service.",
+        "The city’s initiatives emphasize responsible citizenship, active learning, and stronger local networks rooted in national pride."
+      ],
+      "gallery": [
+        "/assets/images/2.webp",
+        "/assets/images/5.webp",
+        "/assets/images/8.webp"
+      ]
+    },
+    {
+      "slug": "surat",
+      "state": "Gujarat",
+      "title": "Surat",
+      "subtitle": "A city rooted in service and collective progress",
+      "description": "Surat has become a dynamic centre for social action and collaborative growth. Through service-based programmes, Bharat Bharti encourages stronger community ties and wider participation.",
+      "image": "/assets/images/9.webp",
+      "stats": [
+        { "label": "Service Programs", "value": "20+" },
+        { "label": "Local Events", "value": "10" },
+        { "label": "Neighbourhood Drives", "value": "6" }
+      ],
+      "highlights": [
+        "Local community engagement",
+        "Volunteer-led action",
+        "Cultural and civic awareness"
+      ],
+      "story": [
+        "Bharat Bharti in Surat emphasizes collective responsibility and visibility for local communities, helping citizens connect service with belonging.",
+        "From neighbourhood programmes to national pride campaigns, the city’s activities strengthen mutual trust and a shared sense of identity."
+      ],
+      "gallery": [
+        "/assets/images/10.webp",
+        "/assets/images/13.webp",
+        "/assets/images/20.webp"
+      ]
+    },
+    {
+      "slug": "jaipur",
+      "state": "Rajasthan",
+      "title": "Jaipur",
+      "subtitle": "Where heritage and nation-building meet",
+      "description": "Jaipur’s cultural depth and civic spirit make it a natural centre for Bharat Bharti’s mission of responsible citizenship and national integration.",
+      "image": "/assets/images/16.webp",
+      "stats": [
+        { "label": "Heritage Sessions", "value": "15+" },
+        { "label": "Youth Programmes", "value": "13" },
+        { "label": "Volunteer Networks", "value": "5" }
+      ],
+      "highlights": [
+        "Heritage promotion and storytelling",
+        "Youth participation in national causes",
+        "Cultural celebrations and service"
+      ],
+      "story": [
+        "In Jaipur, Bharat Bharti combines heritage awareness with community action, helping people reconnect with civic values and cultural roots.",
+        "The city’s programmes are designed to unite people through traditions, dialogue, and a sense of shared national responsibility."
+      ],
+      "gallery": [
+        "/assets/images/27.webp",
+        "/assets/images/2.webp",
+        "/assets/images/9.webp"
+      ]
+    }
+  ]
+}

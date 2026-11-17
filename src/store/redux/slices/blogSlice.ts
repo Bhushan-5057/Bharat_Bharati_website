@@ -1,25 +1,52 @@
 import { getAllBlogs, getBlogBySlug } from "@/store/api/api";
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { getImageSource } from "@/app/lib/uilts";
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 
+export interface Blog {
+    id: number | string;
+    title: string;
+    slug: string;
+    meta_title?: string;
+    meta_description?: string;
+    content?: string;
+    tags?: string;
+    category?: string;
+    createdAt?: string;
+    file_name?: string;
+    data?: unknown;
+    url?: string;
+    cloudinary_url?: string;
+    imageUrl?: string;
+    creator?: { id?: number | string; name?: string };
+}
 
+const normalizeBlog = (blog: any, index = 0): Blog => ({
+    ...blog,
+    id: blog?.id ?? blog?.blog_id ?? blog?.blogId ?? `blog-${index + 1}`,
+    title: blog?.title ?? `Blog ${index + 1}`,
+    slug: blog?.slug ?? String(blog?.id ?? index + 1),
+    imageUrl: getImageSource(blog),
+});
 
-export const fetchAllBlogsThunk = createAsyncThunk(
+export const fetchAllBlogsThunk = createAsyncThunk<Blog[]>(
     "blog/fetchAll",
     async () => {
-        return await getAllBlogs();
+        const response = await getAllBlogs();
+        return response.map(normalizeBlog);
     }
 );
 
-export const fetchBlogBySlugThunk = createAsyncThunk(
+export const fetchBlogBySlugThunk = createAsyncThunk<Blog, string>(
     "blog/fetchBySlug",
     async (slug:string) => {
-        return await getBlogBySlug(slug);
+        const response = await getBlogBySlug(slug);
+        return normalizeBlog(response);
     }
 );
 
 interface BlogsState {
-    blogs: any[];
-    selectedBlog: any | null;
+    blogs: Blog[];
+    selectedBlog: Blog | null;
     loading: boolean;
     error: string | null;
 }
@@ -41,7 +68,7 @@ const blogSlice = createSlice({
                 state.loading = true;
                 state.error = null;
             })
-            .addCase(fetchAllBlogsThunk.fulfilled, (state, action) => {
+            .addCase(fetchAllBlogsThunk.fulfilled, (state, action: PayloadAction<Blog[]>) => {
                 state.loading = false;
                 state.blogs = action.payload;
             })
@@ -54,7 +81,7 @@ const blogSlice = createSlice({
                 state.error = null;
                 state.selectedBlog = null;
             })
-            .addCase(fetchBlogBySlugThunk.fulfilled, (state, action) => {
+            .addCase(fetchBlogBySlugThunk.fulfilled, (state, action: PayloadAction<Blog>) => {
                 state.loading = false;
                 state.selectedBlog = action.payload;
             })

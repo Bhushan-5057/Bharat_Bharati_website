@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useEffect, useState } from "react";
 import { Heart, Leaf, Send, Users } from "lucide-react";
 import { submitAppointment } from "@/store/redux/slices/appointmentSlice";
@@ -8,15 +9,14 @@ import { appointmentSchema } from "@/store/validation/appointmentSchema";
 import { ZodError } from "zod";
 import { useToast } from "@/app/ui/toast/ToastProvider";
 import { MESSAGES } from "@/app/lib/uilts";
+import SectionHeading from "@/app/ui/SectionHeading";
 
 const AppointmentSection = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, success, error } = useSelector(
-    (state: RootState) => state.appointment
-  );
-
+  const { loading, success } = useSelector((state: RootState) => state.appointment);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const today = new Date().toISOString().split("T")[0];
+  const { showToast } = useToast();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -29,20 +29,29 @@ const AppointmentSection = () => {
     more_details: "",
   });
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const { showToast } = useToast();
-
   const getMinTime = () => {
     if (formData.date === today) {
-      const now = new Date();
-      return now.toTimeString().slice(0, 5);
+      return new Date().toTimeString().slice(0, 5);
     }
     return "00:00";
+  };
+
+  const resetForm = () => {
+    setFormData({
+      name: "",
+      email: "",
+      contact_number: "",
+      date: "",
+      time: "",
+      reason_of_meeting: "",
+      your_expectation: "",
+      more_details: "",
+    });
+    setFormErrors({});
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -52,18 +61,8 @@ const AppointmentSection = () => {
       appointmentSchema.parse(formData);
       setFormErrors({});
       dispatch(submitAppointment(formData));
-
       showToast(MESSAGES.APPOINTMENT_SUCCESS, "success");
-      setFormData({
-        name: "",
-        email: "",
-        contact_number: "",
-        date: "",
-        time: "",
-        reason_of_meeting: "",
-        your_expectation: "",
-        more_details: "",
-      });
+      resetForm();
     } catch (err) {
       if (err instanceof ZodError) {
         const fieldErrors: Record<string, string> = {};
@@ -73,7 +72,6 @@ const AppointmentSection = () => {
           }
         });
         setFormErrors(fieldErrors);
-
         showToast(MESSAGES.VALIDATION_ERROR, "error");
       } else {
         showToast(MESSAGES.SERVER_ERROR, "error");
@@ -82,68 +80,57 @@ const AppointmentSection = () => {
   };
 
   useEffect(() => {
-    if (success) {
-      setFormData({
-        name: "",
-        email: "",
-        contact_number: "",
-        date: "",
-        time: "",
-        reason_of_meeting: "",
-        your_expectation: "",
-        more_details: "",
-      });
-      setFormErrors({});
-    }
+    if (success) resetForm();
   }, [success]);
 
+  const inputClass = (name: string) =>
+    `field-input ${formErrors[name] ? "is-error" : ""}`;
+
   return (
-    <div className="appoinement-bg p-8 min-h-[700px] font-sans">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-start mb-12">
-          <div className="text-sm font-semibold text-green-800 tracking-wide">
-            BHARAT BHARTI
-          </div>
-          <h2 className="mt-2 text-4xl font-bold text-red-600">
-            Get in Touch With Us
-          </h2>
-          <div className="w-16 h-1 mt-2 rounded-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808]"></div>
-        </div>
+    <section className="section-shell bg-cream">
+      <div className="container-trust">
+        <SectionHeading
+          align="left"
+          eyebrow="BHARAT BHARTI"
+          title="Get in Touch With Us"
+        />
 
-        <div className="md:flex md:items-stretch gap-6 space-y-6 md:space-y-0">
-          <div className="flex-[2] bg-white p-8 md:p-12 border-l-5 border-green-700 rounded-l-xl rounded-r-xl shadow-lg min-h-[500px]" style={{ fontFamily: "var(--font-jost)" }}>
-            <div className="mt-4">
-              <h3 className="text-xl font-bold text-gray-800">Your Voice Matters</h3>
-              <p className="mt-4 text-gray-600 leading-relaxed">
-                At Bharat Bharti, we believe in{" "}
-                <span className="font-bold">Celebrating Unity in Diversity</span>. Every message you share contributes to the beautiful mosaic of cultures, voices, and ideas that define who we are.
-              </p>
-              <p className="mt-4 text-gray-600 leading-relaxed">
-                We’re more than just an organization — we’re a movement built on empathy, inclusion, and shared purpose. Whether you have a question, suggestion, or simply want to connect, we're here to listen and grow together.
-              </p>
-              <ul className="mt-6 space-y-3 text-gray-600">
-                <li className="flex items-center">
-                  <span className="text-green-500 text-xl mr-2"><Leaf /></span>
-                  Empowering minds, nurturing harmony
-                </li>
-                <li className="flex items-center">
-                  <span className="text-red-500 text-xl mr-2"><Heart /></span>
-                  We listen, we care, we grow together.
-                </li>
-                <li className="flex items-center">
-                  <span className="text-red-500 text-xl mr-2"><Users /></span>
-                  Join a family of purpose and peace.
-                </li>
-              </ul>
-            </div>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.9fr_1.2fr] lg:gap-8">
+          <div className="card-trust border-l-4 border-green-trust p-6 sm:p-8">
+            <h3 className="text-xl font-bold text-ink">Your Voice Matters</h3>
+            <p className="mt-4 leading-7 text-muted">
+              At Bharat Bharti, we believe in{" "}
+              <span className="font-semibold text-ink">Celebrating Unity in Diversity</span>.
+              Every message you share contributes to the beautiful mosaic of cultures, voices,
+              and ideas that define who we are.
+            </p>
+            <p className="mt-4 leading-7 text-muted">
+              We’re more than just an organization — we’re a movement built on empathy,
+              inclusion, and shared purpose. Whether you have a question, suggestion, or
+              simply want to connect, we're here to listen and grow together.
+            </p>
+            <ul className="mt-6 space-y-3 text-muted">
+              <li className="flex items-center gap-3">
+                <Leaf className="h-5 w-5 text-green-trust" />
+                Empowering minds, nurturing harmony
+              </li>
+              <li className="flex items-center gap-3">
+                <Heart className="h-5 w-5 text-crimson" />
+                We listen, we care, we grow together.
+              </li>
+              <li className="flex items-center gap-3">
+                <Users className="h-5 w-5 text-navy" />
+                Join a family of purpose and peace.
+              </li>
+            </ul>
           </div>
 
-          <div className="flex-[3] bg-white p-8 md:p-12 border-l-4 border-green-700 rounded-xl shadow-md min-h-[500px]">
-            <form className="space-y-6" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex flex-col">
-                  <label htmlFor="name" className="text-sm font-medium text-gray-700 mb-1">
-                    Your Name <span className="text-red-500">*</span>
+          <div className="card-trust p-6 sm:p-8">
+            <form className="space-y-5" onSubmit={handleSubmit} noValidate>
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div>
+                  <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-ink">
+                    Your Name <span className="text-crimson">*</span>
                   </label>
                   <input
                     id="name"
@@ -152,14 +139,13 @@ const AppointmentSection = () => {
                     placeholder="Enter your full name"
                     value={formData.name}
                     onChange={handleChange}
-                    className={`mt-1 block w-full border-b-2 ${formErrors.name ? "border-red-500" : "border-gray-200"} bg-transparent py-2 px-0 text-black placeholder-gray-400 focus:outline-none focus:border-red-500`}
+                    className={inputClass("name")}
                   />
-                  {formErrors.name && <span className="text-red-500 text-sm mt-1">{formErrors.name}</span>}
+                  {formErrors.name ? <span className="mt-1 text-sm text-crimson">{formErrors.name}</span> : null}
                 </div>
-
-                <div className="flex flex-col">
-                  <label htmlFor="contact_number" className="text-sm font-medium text-gray-700 mb-1">
-                    Phone Number <span className="text-red-500">*</span>
+                <div>
+                  <label htmlFor="contact_number" className="mb-1.5 block text-sm font-medium text-ink">
+                    Phone Number <span className="text-crimson">*</span>
                   </label>
                   <input
                     id="contact_number"
@@ -168,15 +154,15 @@ const AppointmentSection = () => {
                     placeholder="Enter your phone number"
                     value={formData.contact_number}
                     onChange={handleChange}
-                    className={`mt-1 block w-full border-b-2 ${formErrors.contact_number ? "border-red-500" : "border-gray-200"} bg-transparent py-2 px-0 text-black placeholder-gray-400 focus:outline-none focus:border-red-500`}
+                    className={inputClass("contact_number")}
                   />
-                  {formErrors.contact_number && <span className="text-red-500 text-sm mt-1">{formErrors.contact_number}</span>}
+                  {formErrors.contact_number ? (
+                    <span className="mt-1 text-sm text-crimson">{formErrors.contact_number}</span>
+                  ) : null}
                 </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex flex-col">
-                  <label htmlFor="email" className="text-sm font-medium text-gray-700 mb-1">
-                    Email Address <span className="text-red-500">*</span>
+                <div>
+                  <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink">
+                    Email Address <span className="text-crimson">*</span>
                   </label>
                   <input
                     id="email"
@@ -185,14 +171,13 @@ const AppointmentSection = () => {
                     placeholder="Enter your email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`mt-1 block w-full border-b-2 ${formErrors.email ? "border-red-500" : "border-gray-200"} bg-transparent py-2 px-0 text-black placeholder-gray-400 focus:outline-none focus:border-red-500`}
+                    className={inputClass("email")}
                   />
-                  {formErrors.email && <span className="text-red-500 text-sm mt-1">{formErrors.email}</span>}
+                  {formErrors.email ? <span className="mt-1 text-sm text-crimson">{formErrors.email}</span> : null}
                 </div>
-
-                <div className="flex flex-col">
-                  <label htmlFor="reason_of_meeting" className="text-sm font-medium text-gray-700 mb-1">
-                    Reason of Meeting <span className="text-red-500">*</span>
+                <div>
+                  <label htmlFor="reason_of_meeting" className="mb-1.5 block text-sm font-medium text-ink">
+                    Reason of Meeting <span className="text-crimson">*</span>
                   </label>
                   <input
                     id="reason_of_meeting"
@@ -201,15 +186,15 @@ const AppointmentSection = () => {
                     placeholder="Enter reason of meeting"
                     value={formData.reason_of_meeting}
                     onChange={handleChange}
-                    className={`mt-1 block w-full border-b-2 ${formErrors.reason_of_meeting ? "border-red-500" : "border-gray-200"} bg-transparent py-2 px-0 text-black placeholder-gray-400 focus:outline-none focus:border-red-500`}
+                    className={inputClass("reason_of_meeting")}
                   />
-                  {formErrors.reason_of_meeting && <span className="text-red-500 text-sm mt-1">{formErrors.reason_of_meeting}</span>}
+                  {formErrors.reason_of_meeting ? (
+                    <span className="mt-1 text-sm text-crimson">{formErrors.reason_of_meeting}</span>
+                  ) : null}
                 </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex flex-col">
-                  <label htmlFor="date" className="text-sm font-medium text-gray-700 mb-1">
-                    Date <span className="text-red-500">*</span>
+                <div>
+                  <label htmlFor="date" className="mb-1.5 block text-sm font-medium text-ink">
+                    Date <span className="text-crimson">*</span>
                   </label>
                   <input
                     id="date"
@@ -218,14 +203,13 @@ const AppointmentSection = () => {
                     min={today}
                     value={formData.date}
                     onChange={handleChange}
-                    className={`mt-1 block w-full border-b-2 ${formErrors.date ? "border-red-500" : "border-gray-200"} bg-transparent py-2 px-0 text-black focus:outline-none focus:border-red-500`}
+                    className={inputClass("date")}
                   />
-                  {formErrors.date && <span className="text-red-500 text-sm mt-1">{formErrors.date}</span>}
+                  {formErrors.date ? <span className="mt-1 text-sm text-crimson">{formErrors.date}</span> : null}
                 </div>
-
-                <div className="flex flex-col">
-                  <label htmlFor="time" className="text-sm font-medium text-gray-700 mb-1">
-                    Time <span className="text-red-500">*</span>
+                <div>
+                  <label htmlFor="time" className="mb-1.5 block text-sm font-medium text-ink">
+                    Time <span className="text-crimson">*</span>
                   </label>
                   <input
                     id="time"
@@ -234,13 +218,16 @@ const AppointmentSection = () => {
                     min={getMinTime()}
                     value={formData.time}
                     onChange={handleChange}
-                    className={`mt-1 block w-full border-b-2 ${formErrors.time ? "border-red-500" : "border-gray-200"} bg-transparent py-2 px-0 text-black focus:outline-none focus:border-red-500`}
+                    className={inputClass("time")}
                   />
-                  {formErrors.time && <span className="text-red-500 text-sm mt-1">{formErrors.time}</span>}
+                  {formErrors.time ? <span className="mt-1 text-sm text-crimson">{formErrors.time}</span> : null}
                 </div>
               </div>
-              <div className="flex flex-col">
-                <label htmlFor="your_expectation" className="text-sm font-medium text-gray-700 mb-1">Your Expectation</label>
+
+              <div>
+                <label htmlFor="your_expectation" className="mb-1.5 block text-sm font-medium text-ink">
+                  Your Expectation
+                </label>
                 <input
                   id="your_expectation"
                   name="your_expectation"
@@ -248,30 +235,28 @@ const AppointmentSection = () => {
                   placeholder="Enter your expectation"
                   value={formData.your_expectation}
                   onChange={handleChange}
-                  className="mt-1 block w-full border-b-2 border-gray-200 bg-transparent py-2 px-0 text-black placeholder-gray-400 focus:outline-none focus:border-red-500"
+                  className="field-input"
                 />
               </div>
 
-              <div className="flex flex-col">
-                <label htmlFor="more_details" className="text-sm font-medium text-gray-700 mb-1">More Details</label>
+              <div>
+                <label htmlFor="more_details" className="mb-1.5 block text-sm font-medium text-ink">
+                  More Details
+                </label>
                 <textarea
                   id="more_details"
                   name="more_details"
                   placeholder="Enter more details"
-                  rows={3}
+                  rows={4}
                   value={formData.more_details}
                   onChange={handleChange}
-                  className="mt-1 block w-full border-2 border-gray-200 bg-transparent rounded-lg p-3 resize-y text-black placeholder-gray-400 focus:outline-none focus:border-red-500"
+                  className="field-textarea"
                 />
               </div>
 
-              <div className="flex justify-center">
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="inline-flex items-center px-3 py-2 rounded-full bg-green-700 text-white font-medium shadow hover:bg-green-800"
-                >
-                  <Send className="mr-2 h-5 w-5" />
+              <div className="flex justify-end">
+                <button type="submit" disabled={loading} className="btn btn-primary">
+                  <Send className="h-4 w-4" />
                   {loading ? "Sending..." : "Send Message"}
                 </button>
               </div>
@@ -279,7 +264,7 @@ const AppointmentSection = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

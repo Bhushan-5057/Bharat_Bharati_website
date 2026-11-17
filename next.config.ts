@@ -17,8 +17,25 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "http",
+        hostname: "localhost",
+        port: "8000",
+        pathname: "/**",
+      },
+      {
+        protocol: "http",
         hostname: "127.0.0.1",
         port: "",
+        pathname: "/**",
+      },
+      {
+        protocol: "http",
+        hostname: "127.0.0.1",
+        port: "8000",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
         pathname: "/**",
       },
     ],
@@ -26,6 +43,41 @@ const nextConfig: NextConfig = {
   },
 
  
+  async redirects() {
+    return [
+      {
+        source: "/education",
+        destination: "/achievements",
+        permanent: true,
+      },
+      {
+        source: "/education/:id",
+        destination: "/achievements/:id",
+        permanent: true,
+      },
+      {
+        source: "/integration",
+        destination: "/events",
+        permanent: true,
+      },
+      {
+        source: "/integration/:id",
+        destination: "/events/:id",
+        permanent: true,
+      },
+      {
+        source: "/national-integration",
+        destination: "/events",
+        permanent: true,
+      },
+      {
+        source: "/national-integration/:id",
+        destination: "/events/:id",
+        permanent: true,
+      },
+    ];
+  },
+
   webpack: (config) => {
 
     config.resolve.alias = {

@@ -1,4 +1,5 @@
 import axiosInstance from "./axiosInstance";
+import { unwrapListPayload, unwrapRecordPayload } from "@/app/lib/uilts";
 
 export const getAllBanners = async () => {
   const response = await axiosInstance.get("/banner/get-all");
@@ -7,12 +8,12 @@ export const getAllBanners = async () => {
 
 export const getAllFeatures = async () => {
   const response = await axiosInstance.get("/service/get-all");
-  return response.data;
+  return unwrapListPayload(response.data);
 };
 
 export const getAllTestimonials = async () => {
   const response = await axiosInstance.get("/office_bearer/get-all");
-  return response.data;
+  return unwrapListPayload(response.data);
 };
 
 export const createAppointment = async (formData: {
@@ -35,7 +36,6 @@ export const getAllCertificates = async () => {
 };
 
 
-
 export const getCertificateById = async (id: number) => {
   const response = await axiosInstance.get(`/certificate/get/${id}`, {
     responseType: "arraybuffer",
@@ -51,68 +51,64 @@ export const getCertificateById = async (id: number) => {
   return { pdfData: response.data, fileName };
 };
 
-export const getAllIntegrations = async () => {
-  const response = await axiosInstance.get("/integration/get-all");
-  const payload = response.data;
-  if (Array.isArray(payload)) return payload;
-  if (Array.isArray(payload?.data)) return payload.data;
-  return [];
+export const getAllEvents = async () => {
+  const response = await axiosInstance.get("/events/get-all");
+  return unwrapListPayload(response.data);
+};
+
+export const getUpcomingEvents = async () => {
+  const response = await axiosInstance.get("/events/get-all", {
+    params: { filter: "upcoming" },
+  });
+  return unwrapListPayload(response.data);
+};
+
+export const getEventById = async (id: number | string) => {
+  const response = await axiosInstance.get(`/events/get/${id}`);
+  return unwrapRecordPayload(response.data);
 };
 
 
 export const getAllActivities = async () => {
   const response = await axiosInstance.get("/activities/get-all");
-  return response.data; 
+  return unwrapListPayload(response.data);
 };
 
 
-export const getActivityById = async (id: number) => {
+export const getActivityById = async (id: number | string) => {
   const response = await axiosInstance.get(`/activities/get/${id}`);
-  const activity = response.data;
-
-
-  const imageUrl = `data:image/png;base64,${activity.data}`;
-
-  return {
-    ...activity,
-    imageUrl, 
-  };
+  return unwrapRecordPayload(response.data);
 };
 
-export const getAllEducation = async () => {
-  const response = await axiosInstance.get("/education/get-all?type=education");
-  return response.data;
+export const getAllAchievements = async () => {
+  const response = await axiosInstance.get("/achievements/get-all");
+  return unwrapListPayload(response.data);
 };
 
-export const getAllSchools = async () => {
-  const response = await axiosInstance.get("/education/get-all?type=school");
-  return response.data;
-};
-
-export const getSchoolById = async (id: number) => {
-  const response = await axiosInstance.get(`/education/get/${id}`);
-  return response.data;
+export const getAchievementById = async (id: number | string) => {
+  const response = await axiosInstance.get(`/achievements/get/${id}`);
+  return unwrapRecordPayload(response.data);
 };
 
 
 export const getAllCities = async () => {
   const response = await axiosInstance.get("/cities/get-all");
-  return response.data;
+  return unwrapListPayload(response.data);
 };
 
-export const getCityById = async (id: number) => {
+export const getCityById = async (id: number | string) => {
   const response = await axiosInstance.get(`/cities/get/${id}`);
-  return response.data;
+  return unwrapRecordPayload(response.data);
 };
 
 export const getAllImages = async () => {
   const response = await axiosInstance.get("/gallery_image/get-all");
-  return response.data;
+  return unwrapListPayload(response.data);
 };
 
 export const getImagesBId = async (id: number) => {
   const response = await axiosInstance.get(`/gallery_image/get/${id}`);
-  return response.data;
+  return unwrapRecordPayload(response.data);
 };
 export const getAllVideos = async () => {
   const response = await axiosInstance.get("/gallery_video/get-all");
@@ -126,17 +122,22 @@ export const getVideoById = async (id: number) => {
 
 export const getAllDonations = async () => {
   const response = await axiosInstance.get("/donation_page/get-all");
-  return response.data;
+  return unwrapListPayload(response.data);
+};
+
+export const getContactDetails = async () => {
+  const response = await axiosInstance.get("/contact_details/get-all");
+  return unwrapListPayload(response.data);
 };
 
 export const getAllBlogs = async () => {
   const response = await axiosInstance.get("/blogs/get-all");
-  return response.data;
+  return unwrapListPayload(response.data);
 };
 
 export const getBlogBySlug = async (slug: string) => {
   const response = await axiosInstance.get(`/blogs/get/${slug}`);
-  return response.data;
+  return unwrapRecordPayload(response.data);
 };
 
 export const getAllMembers = async () => {

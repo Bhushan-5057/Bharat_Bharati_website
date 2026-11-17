@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import IndianFlagLoader from "./components/Loader/IndianFlagLoader";
-import SocialIcons from "./components/SocialIcons/SocialIcons";
+import MembersSection from "./components/MembersSection/MembersSection";
+import LeadershipTeam from "./components/LeadershipTeam/LeadershipTeam";
 
 const BannerSection = lazy(() => import("./components/BannerSection/BannerSection"));
 const FeaturesSection = lazy(() => import("./components/FeaturesSection/FeaturesSection"));
@@ -16,15 +17,16 @@ export default function Home() {
   return (
     <Suspense fallback={<IndianFlagLoader />}>
       <BannerSection />
+      <VisionMissionSection />
+      <EkBhartiSection />
       <RememberSection />
       <UnifierSection />
-      <EkBhartiSection />
-      <VisionMissionSection />
       <NbaSection />
       <OfficeBearersSection />
       <FeaturesSection />
       <AppointmentSection />
-      <SocialIcons />
+      <MembersSection />
+      <LeadershipTeam />
     </Suspense>
   );
 }

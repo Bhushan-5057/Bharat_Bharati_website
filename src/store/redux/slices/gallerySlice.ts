@@ -1,24 +1,41 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import { getAllImages, getImagesBId } from "@/store/api/api";
+import { getImageSource } from "@/app/lib/uilts";
 
+export interface GalleryImage {
+  id: number | string;
+  file_name?: string;
+  data?: unknown;
+  url?: string;
+  cloudinary_url?: string;
+  imageUrl?: string;
+}
 
-export const fetchAllGalleryImages = createAsyncThunk(
+const normalizeGalleryImage = (image: any, index = 0): GalleryImage => ({
+  ...image,
+  id: image?.id ?? image?.gallery_image_id ?? image?.galleryImageId ?? `gallery-${index + 1}`,
+  imageUrl: getImageSource(image),
+});
+
+export const fetchAllGalleryImages = createAsyncThunk<GalleryImage[]>(
   "gallery/fetchAll",
   async () => {
-    return await getAllImages();
+    const response = await getAllImages();
+    return response.map(normalizeGalleryImage);
   }
 );
 
-export const fetchGalleryImageById = createAsyncThunk(
+export const fetchGalleryImageById = createAsyncThunk<GalleryImage, number>(
   "gallery/fetchById",
   async (id: number) => {
-    return await getImagesBId(id);
+    const response = await getImagesBId(id);
+    return normalizeGalleryImage(response);
   }
 );
 
 interface GalleryState {
-  images: any[];
-  selectedImage: any | null;
+  images: GalleryImage[];
+  selectedImage: GalleryImage | null;
   loading: boolean;
   error: string | null;
 }
@@ -40,7 +57,7 @@ const gallerySlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchAllGalleryImages.fulfilled, (state, action) => {
+      .addCase(fetchAllGalleryImages.fulfilled, (state, action: PayloadAction<GalleryImage[]>) => {
         state.loading = false;
         state.images = action.payload;
       })
@@ -54,7 +71,7 @@ const gallerySlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchGalleryImageById.fulfilled, (state, action) => {
+      .addCase(fetchGalleryImageById.fulfilled, (state, action: PayloadAction<GalleryImage>) => {
         state.loading = false;
         state.selectedImage = action.payload;
       })

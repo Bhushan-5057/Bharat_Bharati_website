@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchIntegrations } from "@/store/redux/slices/eventSlice";
+import { fetchUpcomingEvents } from "@/store/redux/slices/eventSlice";
 import { fetchAllActivities } from "@/store/redux/slices/activitySlice";
 import { AppDispatch, RootState } from "@/store/redux/store";
 
@@ -65,7 +65,7 @@ function TickerContent({ items }: { items: string[] }) {
 
 export default function Notification() {
   const dispatch = useDispatch<AppDispatch>();
-  const { integrations } = useSelector((state: RootState) => state.integrations);
+  const { upcomingEvents } = useSelector((state: RootState) => state.events);
   const { activities } = useSelector((state: RootState) => state.activities);
   const tickerRef = useRef<HTMLDivElement>(null);
   const tickerGroupRef = useRef<HTMLDivElement>(null);
@@ -75,18 +75,18 @@ export default function Notification() {
   const dragStartScrollRef = useRef(0);
 
   useEffect(() => {
-    if (!integrations.length) {
-      dispatch(fetchIntegrations());
+    if (!upcomingEvents.length) {
+      dispatch(fetchUpcomingEvents());
     }
     if (!activities.length) {
       dispatch(fetchAllActivities());
     }
-  }, [dispatch, integrations.length, activities.length]);
+  }, [dispatch, upcomingEvents.length, activities.length]);
 
   const {
-    integrationItems,
+    eventItems,
     activityItems,
-    integrationHeading,
+    eventHeading,
     activityHeading,
   } = useMemo(() => {
     const today = new Date();
@@ -95,36 +95,40 @@ export default function Notification() {
     const lastAllowedDate = new Date(today);
     lastAllowedDate.setDate(lastAllowedDate.getDate() + 15);
 
-    const upcomingIntegrations = integrations.filter((integration) => {
-      const eventDate = parseEventDate(integration.event_date);
-      if (!eventDate) return false;
-      eventDate.setHours(0, 0, 0, 0);
-      return eventDate >= today && eventDate <= lastAllowedDate;
-    });
+    const eventItems = upcomingEvents.flatMap((event) => {
+      const items = [event.title].filter(Boolean) as string[];
 
-    const integrationItems = upcomingIntegrations.flatMap((integration) => {
-      const items = [integration.title].filter(Boolean) as string[];
-
-      if (integration.event_date) items.push(`Date: ${integration.event_date}`);
-      if (integration.start_time || integration.end_time) {
-        const timeRange = [integration.start_time, integration.end_time]
+      if (event.event_date) {
+        const dateLabel =
+          event.end_date && event.end_date !== event.event_date
+            ? `${event.event_date} - ${event.end_date}`
+            : event.event_date;
+        items.push(`Date: ${dateLabel}`);
+      }
+      if (event.start_time || event.end_time) {
+        const timeRange = [event.start_time, event.end_time]
           .map((time) => formatToAmPm(time))
           .filter(Boolean)
           .join(" - ");
         if (timeRange) items.push(`Time: ${timeRange}`);
-      } else if (integration.event_time) {
-        items.push(`Time: ${formatToAmPm(integration.event_time)}`);
+      } else if (event.event_time) {
+        items.push(`Time: ${formatToAmPm(event.event_time)}`);
       }
-      if (integration.venue) items.push(`Venue: ${integration.venue}`);
+      if (event.venue) items.push(`Venue: ${event.venue}`);
 
       return items;
     });
 
     const upcomingActivities = activities.filter((activity) => {
-      const activityDate = parseEventDate(activity.event_date || activity.date);
-      if (!activityDate) return false;
-      activityDate.setHours(0, 0, 0, 0);
-      return activityDate >= today && activityDate <= lastAllowedDate;
+      const startDate = parseEventDate(activity.event_date || activity.date);
+      if (!startDate) return false;
+      startDate.setHours(0, 0, 0, 0);
+
+      const endDate = parseEventDate(activity.end_date) || startDate;
+      endDate.setHours(0, 0, 0, 0);
+
+      // Overlaps the next 15 days window
+      return endDate >= today && startDate <= lastAllowedDate;
     });
 
     const activityItems = upcomingActivities
@@ -132,7 +136,13 @@ export default function Notification() {
         const items = [activity.title?.trim()]
           .filter(Boolean) as string[];
 
-        const activityDate = activity.event_date || activity.date;
+        const activityStartDate = activity.event_date || activity.date;
+        const activityDate =
+          activity.end_date &&
+          activityStartDate &&
+          activity.end_date !== activityStartDate
+            ? `${activityStartDate} - ${activity.end_date}`
+            : activityStartDate;
         const activityTime =
           activity.start_time || activity.end_time
             ? [activity.start_time, activity.end_time]
@@ -149,23 +159,26 @@ export default function Notification() {
       });
 
     return {
-      integrationItems: integrationItems.length
-        ? integrationItems
-        : ["No integration events are scheduled at the moment. Please stay tuned for upcoming announcements."],
+      eventItems: eventItems.length
+        ? eventItems
+        : ["No events are scheduled at the moment. Please stay tuned for upcoming announcements."],
 
       activityItems: activityItems.length
         ? activityItems
         : ["No activities are currently available. New updates will be shared soon."],
 
-      integrationHeading: "Upcoming Events :",
+      eventHeading: "Upcoming Events :",
 
       activityHeading: "Upcoming Activities :",
     };
-  }, [integrations, activities]);
+  }, [upcomingEvents, activities]);
 
   useEffect(() => {
     const ticker = tickerRef.current;
     if (!ticker) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
 
     const scrollStep = () => {
       const loopWidth = tickerGroupRef.current?.scrollWidth || ticker.scrollWidth / 4;
@@ -230,7 +243,7 @@ export default function Notification() {
   };
 
   return (
-    <div className="w-full border-b border-[orange] bg-[orange]">
+    <div className="w-full bg-saffron">
       <div
         ref={tickerRef}
         className="relative overflow-hidden py-2 sm:py-2.5 cursor-grab select-none active:cursor-grabbing"
@@ -249,9 +262,9 @@ export default function Notification() {
               className="flex items-center w-max"
             >
               <h2 className="text-[11px] sm:text-sm md:text-[15px] font-bold tracking-[0.06em] text-[white] whitespace-nowrap">
-                {integrationHeading}
+                {eventHeading}
               </h2>
-              <TickerContent items={integrationItems} />
+              <TickerContent items={eventItems} />
               <h2 className="text-[11px] sm:text-sm md:text-[15px] font-bold tracking-[0.06em] text-[white] whitespace-nowrap">
                 {activityHeading}
               </h2>

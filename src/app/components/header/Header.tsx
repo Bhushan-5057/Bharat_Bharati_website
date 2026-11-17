@@ -3,324 +3,427 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { IMAGES } from "@/app/lib/uilts";
-import { AppDispatch, RootState } from "@/store/redux/store";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronDown, HeartHandshake, Menu, X } from "lucide-react";
+import { IMAGES, createSlug, normalizeCityList } from "@/app/lib/uilts";
+import { AppDispatch } from "@/store/redux/store";
 import { useDispatch, useSelector } from "react-redux";
-import { getCertificateById } from "@/store/api/api";
-import { fetchAllActivities } from "@/store/redux/slices/activitySlice";
-import { fetchCertificates } from "@/store/redux/slices/certificateSlice ";
 import { fetchCities } from "@/store/redux/slices/citySlice";
 import Notification from "../Notification/notification";
+import citiesData from "@/data/cities.json";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-
+  const [openState, setOpenState] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
   const dispatch = useDispatch<AppDispatch>();
 
-  const { data: certificates } = useSelector(
-    (state: RootState) => state.certificate
-  );
-  const { activities } = useSelector((state: RootState) => state.activities);
   const { cities } = useSelector((state: any) => state.cities);
 
   useEffect(() => {
-    dispatch(fetchCertificates());
-    dispatch(fetchAllActivities());
     dispatch(fetchCities());
   }, [dispatch]);
 
-  const handleOpenPublication = async (id: number) => {
-    if (!id) return;
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    const { pdfData, fileName } = await getCertificateById(id);
-    const blob = new Blob([pdfData], { type: "application/pdf" });
-    const url = URL.createObjectURL(blob);
+  useEffect(() => {
+    setMenuOpen(false);
+    setOpenDropdown(null);
+    setOpenState(null);
+  }, [pathname]);
 
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
-    if (isMobile) {
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName || "भारत भारती ट्रस्ट | राष्ट्रीय एकात्मता को समर्पित";
-      link.target = "_blank";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    } else {
-      const newWindow = window.open("", "_blank");
-      if (newWindow) {
-        newWindow.document.title = fileName;
-        newWindow.document.write(`
-          <head><title>${fileName}</title></head>
-          <body style="margin:0">
-            <iframe src="${url}" width="100%" height="100%" style="border:none;"></iframe>
-          </body>
-        `);
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setOpenDropdown(null);
+        setOpenState(null);
       }
-    }
-  };
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
-  const handleOpenActivity = (id: number) => {
-    if (!id) return;
-    window.location.href = `/activities/${id}`;
-  };
+  const presenceStates = (() => {
+    const grouped = new Map<string, { name: string; href: string }[]>();
+    normalizeCityList(
+      Array.isArray(cities) && cities.length > 0 ? cities : citiesData.cities
+    ).forEach((city: any) => {
+      const stateName = String(city.state || "Other").trim() || "Other";
+      const name = city.title || city.name;
+      const href = `/cities/${city.slug || createSlug(name || String(city.id), city.id)}`;
+      const list = grouped.get(stateName) || [];
+      list.push({ name, href });
+      grouped.set(stateName, list);
+    });
+
+    return Array.from(grouped.entries())
+      .sort(([left], [right]) => {
+        if (left === "Other") return 1;
+        if (right === "Other") return -1;
+        return left.localeCompare(right);
+      })
+      .map(([stateName, stateCities]) => ({
+        name: stateName,
+        href: `/cities?state=${createSlug(stateName)}`,
+        type: "state",
+        cities: stateCities,
+      }));
+  })();
 
   const toggleDropdown = (name: string) => {
-    setOpenDropdown(openDropdown === name ? null : name);
+    setOpenDropdown((current) => (current === name ? null : name));
   };
 
-  const navItems = [
+  type PresenceCityLink = { name: string; href: string };
+  type NavItem = {
+    name: string;
+    href?: string;
+    dropdown?: {
+      name: string;
+      href?: string;
+      type?: string;
+      cities?: PresenceCityLink[];
+    }[];
+  };
+
+  const navItems: NavItem[] = [
     { name: "Home", href: "/" },
+    { name: "About Us", href: "/aboutUs" },
+    { name: "Activities", href: "/activities" },
     {
-      name: "Publications",
-      dropdown: certificates.map((cert) => ({
-        name: cert.file_name,
-        id: cert.id,
-        type: "certificate",
-      })),
-    },
-    { name: "National Integration", href: "/national-integration" },
-    { name: "Education", href: "/education" },
-    {
-      name: "Activities",
-      dropdown: activities.map((act) => ({
-        name: act.title,
-        id: act.id,
-        type: "activity",
-      })),
+      name: "Our Presence",
+      href: "/cities",
+      dropdown: presenceStates,
     },
     {
-      name: "Cities",
-      dropdown: Array.isArray(cities)
-        ? cities.map((c: any) => ({
-          name: c.title,
-          href: `/cities/${c.id}`,
-        }))
-        : [],
-    },
-    { name: "Blogs", href: "/blogs" },
-    {
-      name: "Gallery",
+      name: "Explore",
       dropdown: [
-        { name: "Images", href: "/gallery/photos" },
-        { name: "Videos", href: "/gallery/videos" },
+        { name: "Achievements", href: "/achievements" },
+        { name: "Blogs", href: "/blogs" },
+        { name: "Gallery - Images", href: "/gallery/photos" },
+        { name: "Gallery - Videos", href: "/gallery/videos" },
       ],
     },
+    { name: "Events", href: "/events" },
+    { name: "Contact Us", href: "/contact-us" },
   ];
+
+  const isActive = (href?: string) => {
+    if (!href) return false;
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const isItemActive = (item: (typeof navItems)[number]) => {
+    if (item.href && isActive(item.href)) return true;
+    if (item.dropdown) {
+      return item.dropdown.some((drop: any) => isActive(drop.href));
+    }
+    return false;
+  };
+
+  const linkClass = (active: boolean) =>
+    `relative py-2 transition-colors ${active ? "text-crimson" : "text-ink hover:text-crimson"
+    }`;
 
   return (
     <header
-      className="w-full sticky top-0 bg-white shadow-sm z-50"
-      style={{ fontFamily: "var(--font-jost)" }}
+      className={`sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur-md transition-all duration-300 ${scrolled ? "border-[var(--border)] shadow-sm" : "border-transparent shadow-none"
+        }`}
     >
       <Notification />
-      <div className="w-[90%] max-w-7xl mx-auto flex items-center justify-between px-4 py-3 gap-4 md:gap-6">
-        <Link href="/">
+
+      <div
+        className={`mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 ${scrolled ? "py-2 md:py-2.5" : "py-3 md:py-3.5"
+          }`}
+      >
+        <Link
+          href="/"
+          className={`block shrink-0 transition-all duration-300 ${scrolled ? "w-32 sm:w-40 md:w-48" : "w-36 sm:w-44 md:w-56 lg:w-60"
+            }`}
+          aria-label="Bharat Bharati Trust home"
+        >
           <Image
             src={IMAGES.LOGO}
-            alt="Bharat Bharati Logo"
+            alt="Bharat Bharati Trust"
             width={250}
             height={70}
-            className="h-auto w-[120px] sm:w-[150px] md:w-[200px] lg:w-[250px] cursor-pointer"
+            className="h-auto w-full"
             priority
           />
         </Link>
-        <nav className="hidden lg:flex items-center gap-6 text-[15px] font-semibold text-gray-900">
-          {navItems.map((item, idx) =>
-            item.dropdown ? (
-              <div key={idx} className="relative group py-2">
-                <button className="hover:text-red-600 flex items-center gap-1 transition-colors text-black">
-                  {item.name}
-                  <svg
-                    className="w-3.5 h-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </button>
 
-                <div className="absolute left-0 hidden group-hover:block bg-white shadow-lg rounded-md mt-2 max-h-60 min-w-[180px] w-max overflow-y-auto">
-                  <ul className="flex flex-col text-sm font-normal">
-                    {item.dropdown.map((drop: any, i: number) => (
-                      <li key={i}>
-                        {drop.type === "certificate" ||
-                          drop.type === "activity" ? (
-                          <button
-                            onClick={() => {
-                              if (drop.type === "certificate")
-                                handleOpenPublication(drop.id);
-                              else if (drop.type === "activity")
-                                handleOpenActivity(drop.id);
-                            }}
-                            className="flex items-center px-6 py-2 hover:bg-[#e7470c]/80 hover:text-white transition-colors w-full text-left"
-                          >
-                            {drop.type === "certificate" ? drop.name.split(".").slice(0, -1).join(".") : drop.name}
-                          </button>
-                        ) : (
-                          <Link
-                            href={drop.href}
-                            className="flex items-center px-6 py-2 hover:bg-[#e7470c]/80 hover:text-white transition-colors w-full"
-                          >
-                            {drop.name}
-                          </Link>
-                        )}
+        <nav className="hidden items-center gap-7 text-[15px] font-semibold xl:gap-9 lg:flex" aria-label="Main">
+          {navItems.map((item) =>
+            item.dropdown ? (
+              <div key={item.name} className="group relative py-2">
+                {item.href ? (
+                  <Link href={item.href} className={`${linkClass(isItemActive(item))} inline-flex items-center gap-1`}>
+                    {item.name}
+                    <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
+                    {isItemActive(item) ? (
+                      <span className="absolute inset-x-0 -bottom-0.5 mx-auto h-0.5 w-4 rounded-full bg-crimson" />
+                    ) : null}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className={`${linkClass(isItemActive(item))} inline-flex items-center gap-1`}
+                    aria-expanded={openDropdown === item.name}
+                    aria-haspopup="true"
+                  >
+                    {item.name}
+                    <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
+                    {isItemActive(item) ? (
+                      <span className="absolute inset-x-0 -bottom-0.5 mx-auto h-0.5 w-4 rounded-full bg-crimson" />
+                    ) : null}
+                  </button>
+                )}
+
+                <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  {item.name === "Our Presence" ? (
+                    <div
+                      className="flex max-h-80 overflow-hidden rounded-xl border border-[var(--border)] bg-white text-sm font-medium shadow-[var(--shadow-soft)]"
+                      onMouseLeave={() => setOpenState(null)}
+                    >
+                      <ul className="dropdown-scroll max-h-80 min-w-52 overflow-y-auto py-2">
+                        {item.dropdown.map((drop: any) => (
+                          <li key={drop.name} onMouseEnter={() => setOpenState(drop.name)}>
+                            <Link
+                              href={drop.href || "#"}
+                              className={`flex items-center justify-between gap-3 px-4 py-2.5 transition-colors ${
+                                openState === drop.name
+                                  ? "bg-cream-dark text-crimson"
+                                  : "text-ink hover:bg-cream-dark hover:text-crimson"
+                              }`}
+                            >
+                              {drop.name}
+                              <ChevronDown className="h-3.5 w-3.5 -rotate-90" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      {openState ? (
+                        <ul className="dropdown-scroll max-h-80 min-w-52 overflow-y-auto border-l border-[var(--border)] py-2">
+                          {(item.dropdown.find((drop: any) => drop.name === openState)?.cities || []).map((city: any) => (
+                            <li key={city.href}>
+                              <Link
+                                href={city.href}
+                                className={`block px-4 py-2.5 transition-colors ${
+                                  isActive(city.href)
+                                    ? "bg-crimson text-white"
+                                    : "text-ink hover:bg-cream-dark hover:text-crimson"
+                                }`}
+                              >
+                                {city.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </div>
+                  ) : (
+                  <ul className="dropdown-scroll max-h-72 min-w-52 overflow-y-auto rounded-xl border border-[var(--border)] bg-white py-2 text-sm font-medium shadow-[var(--shadow-soft)]">
+                    {item.dropdown.map((drop: any) => (
+                      <li key={`${drop.type ?? "link"}-${drop.href ?? drop.name}`}>
+                        <Link
+                          href={drop.href || "#"}
+                          className={`block px-4 py-2.5 transition-colors ${isActive(drop.href)
+                              ? "bg-crimson text-white"
+                              : "text-ink hover:bg-cream-dark hover:text-crimson"
+                            }`}
+                        >
+                          {drop.name}
+                        </Link>
                       </li>
                     ))}
                   </ul>
+                  )}
                 </div>
               </div>
             ) : (
-              <Link
-                key={idx}
-                href={item.href ?? "#"}
-                className="hover:text-red-600 transition-colors"
-              >
+              <Link key={item.name} href={item.href ?? "#"} className={linkClass(isActive(item.href))} aria-current={isActive(item.href) ? "page" : undefined}>
                 {item.name}
+                {isActive(item.href) ? (
+                  <span className="absolute inset-x-0 -bottom-0.5 mx-auto h-0.5 w-4 rounded-full bg-crimson" />
+                ) : null}
               </Link>
             )
           )}
         </nav>
-        <div className="lg:hidden">
+
+        <div className="flex items-center gap-2">
+          <Link href="/donation" className="btn btn-primary hidden sm:inline-flex !min-h-10 !px-4 text-sm">
+            <HeartHandshake className="h-4 w-4" />
+            Donate
+          </Link>
+
           <button
-            className="p-2 rounded-md focus:outline-none"
+            type="button"
+            className="rounded-md p-2 text-ink transition hover:bg-cream-dark lg:hidden"
             onClick={() => setMenuOpen(true)}
             aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-7 w-7 text-black"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
+            <Menu className="h-7 w-7" />
           </button>
         </div>
       </div>
 
-      <div
-        className={`fixed inset-0 bg-black/40 z-40 transition-opacity duration-500 ${menuOpen ? "opacity-100 visible" : "opacity-0 invisible"
-          }`}
-        onClick={() => setMenuOpen(false)}
-      />
-      <div
-        className={`fixed top-0 left-0 h-full w-72 bg-white shadow-lg z-50 transform transition-transform duration-500 ease-in-out ${menuOpen ? "translate-x-0" : "-translate-x-full"
-          }`}
-      >
-        <div className="flex items-center justify-between px-6 py-4 border-b">
-          <Link href="/">
-            <Image
-              src={IMAGES.LOGO}
-              alt="Bharat Bharati Logo"
-              width={160}
-              height={55}
+      <AnimatePresence>
+        {menuOpen ? (
+          <>
+            <motion.div
+              className="fixed inset-0 z-[55] bg-black/40 lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.2 }}
+              onClick={() => setMenuOpen(false)}
             />
-          </Link>
-          <button onClick={() => setMenuOpen(false)} aria-label="Close menu">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6 text-black"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+            <motion.div
+              id="mobile-navigation"
+              className="fixed left-0 top-0 z-[60] flex h-dvh w-[86vw] max-w-sm flex-col overflow-hidden bg-white shadow-2xl lg:hidden"
+              initial={{ x: reduceMotion ? 0 : "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: reduceMotion ? 0 : "-100%" }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.28,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
+              <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
+                <Link href="/" className="block w-40" onClick={() => setMenuOpen(false)}>
+                  <Image
+                    src={IMAGES.LOGO}
+                    alt="Bharat Bharati Trust"
+                    width={160}
+                    height={55}
+                    className="h-auto w-full"
+                  />
+                </Link>
+                <button type="button" onClick={() => setMenuOpen(false)} aria-label="Close menu" className="rounded-md p-2 hover:bg-cream-dark">
+                  <X className="h-6 w-6 text-ink" />
+                </button>
+              </div>
 
-        <nav className="flex flex-col px-6 py-4 text-sm font-medium h-full overflow-y-auto text-black">
-          {navItems.map((item, idx) => (
-            <div key={idx} className="border-b py-2">
-              {item.dropdown ? (
-                <div>
-                  <button
-                    onClick={() => toggleDropdown(item.name)}
-                    className="w-full flex justify-between items-center hover:text-red-600 text-black"
-                  >
-                    {item.name}
-                    <svg
-                      className={`w-4 h-4 transform transition-transform ${openDropdown === item.name ? "rotate-180" : ""
-                        } text-black`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  </button>
-
-                  {openDropdown === item.name && (
-                    <ul
-                      className="pl-4 mt-2 space-y-1 text-sm font-normal
-               max-h-60 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100"
-                    >
-                      {item.dropdown.map((drop: any, i: number) => (
-                        <li key={i}>
-                          {drop.type === "certificate" || drop.type === "activity" ? (
-                            <button
-                              onClick={() => {
-                                if (drop.type === "certificate") handleOpenPublication(drop.id);
-                                else if (drop.type === "activity") handleOpenActivity(drop.id);
-                                setMenuOpen(false);
-                              }}
-                              className="block py-1 w-full text-left hover:text-red-600 text-black"
-                            >
-                              {drop.type === "certificate" ? drop.name.split(".").slice(0, -1).join(".") : drop.name}
-                            </button>
-                          ) : (
+              <nav className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-3 text-[15px] font-medium">
+                {navItems.map((item) => (
+                  <div key={item.name} className="border-b border-[var(--border)] py-2">
+                    {item.dropdown ? (
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          {item.href ? (
                             <Link
-                              href={drop.href}
-                              className="block py-1 hover:text-red-600 text-black"
+                              href={item.href}
+                              className={`flex-1 py-2 ${isItemActive(item) ? "text-crimson" : "text-ink"}`}
                               onClick={() => setMenuOpen(false)}
                             >
-                              {drop.name}
+                              {item.name}
                             </Link>
+                          ) : (
+                            <span className={`flex-1 py-2 ${isItemActive(item) ? "text-crimson" : "text-ink"}`}>
+                              {item.name}
+                            </span>
                           )}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                          <button
+                            type="button"
+                            onClick={() => toggleDropdown(item.name)}
+                            className="rounded-md p-2 hover:bg-cream-dark"
+                            aria-label={`Toggle ${item.name}`}
+                            aria-expanded={openDropdown === item.name}
+                          >
+                            <ChevronDown
+                              className={`h-4 w-4 transition-transform ${openDropdown === item.name ? "rotate-180" : ""}`}
+                            />
+                          </button>
+                        </div>
+                        {openDropdown === item.name ? (
+                          <ul className="mb-2 ml-3 space-y-1 border-l border-[var(--border)] pl-3 text-sm font-normal">
+                            {item.dropdown.map((drop: any) => (
+                              <li key={`${drop.type ?? "link"}-${drop.href ?? drop.name}`}>
+                                <div className="flex items-center justify-between gap-2">
+                                  <Link
+                                    href={drop.href || "#"}
+                                    className={`block flex-1 py-1.5 ${isActive(drop.href) ? "text-crimson" : "text-muted hover:text-crimson"}`}
+                                    onClick={() => setMenuOpen(false)}
+                                  >
+                                    {drop.name}
+                                  </Link>
+                                  {Array.isArray(drop.cities) && drop.cities.length > 0 ? (
+                                    <button
+                                      type="button"
+                                      className="rounded-md p-1.5 hover:bg-cream-dark"
+                                      aria-label={`Show cities in ${drop.name}`}
+                                      aria-expanded={openState === drop.name}
+                                      onClick={() =>
+                                        setOpenState((current) => (current === drop.name ? null : drop.name))
+                                      }
+                                    >
+                                      <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openState === drop.name ? "rotate-180" : ""}`} />
+                                    </button>
+                                  ) : null}
+                                </div>
+                                {openState === drop.name && Array.isArray(drop.cities) ? (
+                                  <ul className="mb-1 ml-3 border-l border-[var(--border)] pl-3">
+                                    {drop.cities.map((city: any) => (
+                                      <li key={city.href}>
+                                        <Link
+                                          href={city.href}
+                                          className={`block py-1.5 ${isActive(city.href) ? "text-crimson" : "text-muted hover:text-crimson"}`}
+                                          onClick={() => setMenuOpen(false)}
+                                        >
+                                          {city.name}
+                                        </Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                ) : null}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <Link
+                        href={item.href ?? "#"}
+                        className={`block py-2 ${isActive(item.href) ? "text-crimson" : "text-ink hover:text-crimson"}`}
+                        onClick={() => setMenuOpen(false)}
+                        aria-current={isActive(item.href) ? "page" : undefined}
+                      >
+                        {item.name}
+                      </Link>
+                    )}
+                  </div>
+                ))}
 
-                </div>
-              ) : (
-                <Link
-                  href={item.href ?? "#"}
-                  className="block hover:text-red-600 transition-colors text-black"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.name}
+                <Link href="/donation" className="btn btn-primary mt-5 w-full" onClick={() => setMenuOpen(false)}>
+                  <HeartHandshake className="h-4 w-4" />
+                  Donate Now
                 </Link>
-              )}
-            </div>
-          ))}
-        </nav>
-      </div>
+              </nav>
+            </motion.div>
+          </>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }
-

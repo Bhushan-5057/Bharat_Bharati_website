@@ -1,0 +1,107 @@
+{
+    "hero": {
+        "subtitle": "SUPPORT THE TRUST",
+        "title": "Together, We Can Create Meaningful Change",
+        "description": "Your contribution supports Bharat Bharti's ongoing efforts in education, cultural development, national unity, and community service. Every contribution, big or small, helps us continue this work."
+    },
+    "introduction": {
+        "eyebrow": "MAKE A DIFFERENCE",
+        "title": "Your Support Can Become Someone's Opportunity",
+        "description": "Bharat Bharti works to create meaningful and lasting impact through education, cultural awareness, social responsibility, and community development. Your support helps us strengthen these initiatives and reach more people.",
+        "highlight": "A contribution today can help create better opportunities for tomorrow."
+    },
+    "impactAreas": [
+        {
+            "id": 1,
+            "icon": "education",
+            "title": "Education",
+            "description": "Support initiatives that help children and communities access better educational environments, learning resources, and opportunities."
+        },
+        {
+            "id": 2,
+            "icon": "culture",
+            "title": "Culture & Heritage",
+            "description": "Help preserve cultural values, traditions, heritage, and a strong sense of belonging among future generations."
+        },
+        {
+            "id": 3,
+            "icon": "community",
+            "title": "Community Development",
+            "description": "Contribute towards initiatives focused on improving communities and creating opportunities for people from underserved sections."
+        },
+        {
+            "id": 4,
+            "icon": "unity",
+            "title": "National Unity",
+            "description": "Support activities that encourage social harmony, responsibility, mutual respect, and a shared sense of national identity."
+        }
+    ],
+    "donationSection": {
+        "eyebrow": "WAYS TO CONTRIBUTE",
+        "title": "Make Your Contribution",
+        "description": "You can support Bharat Bharti through the payment methods provided below. Use the QR code for a convenient digital contribution or use the bank details for a direct bank transfer.",
+        "qrTitle": "Scan & Donate",
+        "qrDescription": "Use your preferred UPI-enabled application to make a contribution.",
+        "bankTitle": "Bank Transfer",
+        "bankDescription": "For direct transfers, use the official account information provided below."
+    },
+    "howToDonate": {
+        "eyebrow": "SIMPLE & SECURE",
+        "title": "How to Make a Donation",
+        "steps": [
+            {
+                "id": 1,
+                "title": "Choose Your Method",
+                "description": "Use the QR code for a quick digital payment or choose a direct bank transfer."
+            },
+            {
+                "id": 2,
+                "title": "Make Your Contribution",
+                "description": "Enter the amount you would like to contribute and complete the payment through your selected method."
+            },
+            {
+                "id": 3,
+                "title": "Keep Your Transaction Details",
+                "description": "Keep your transaction or payment confirmation safely for your records."
+            }
+        ]
+    },
+    "trust": {
+        "eyebrow": "YOUR SUPPORT MATTERS",
+        "title": "Every Contribution Has Meaning",
+        "description": "Donations help strengthen the initiatives undertaken by Bharat Bharti and support its continued work for education, culture, community service, and social development.",
+        "points": [
+            "Support long-term community initiatives",
+            "Help create better educational opportunities",
+            "Encourage cultural awareness and heritage",
+            "Contribute towards meaningful social development"
+        ]
+    },
+    "faq": [
+        {
+            "id": 1,
+            "question": "Can I donate any amount?",
+            "answer": "Yes. Contributions of different sizes can help support the Trust's ongoing initiatives."
+        },
+        {
+            "id": 2,
+            "question": "How can I make a donation?",
+            "answer": "You can use the QR code or the bank account information displayed on this page."
+        },
+        {
+            "id": 3,
+            "question": "Is online donation available?",
+            "answer": "Yes. The QR code provides a convenient option for digital contributions."
+        },
+        {
+            "id": 4,
+            "question": "Where does my contribution help?",
+            "answer": "Your support contributes towards the Trust's broader work in education, culture, community development, and national unity."
+        }
+    ],
+    "finalCta": {
+        "title": "Be a Part of the Journey",
+        "description": "Meaningful change is built through continued effort and collective support. Your contribution can help Bharat Bharti continue its work and reach more communities.",
+        "buttonText": "Make a Donation"
+    }
+}

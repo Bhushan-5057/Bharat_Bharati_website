@@ -1,0 +1,87 @@
+{
+  "hero": {
+    "subtitle": "BHARAT BHARTI",
+    "title": "Things That Matter",
+    "description": "We support initiatives that bring communities together, strengthen culture, and create meaningful public impact through action, learning, and service."
+  },
+  "items": [
+    {
+      "slug": "national-integration",
+      "title": "National Integration",
+      "subtitle": "Unity in diversity through action",
+      "description": "National integration is the foundation of a strong and resilient nation. Bharat Bharti promotes unity through dialogue, community service, cultural exchange, and shared public responsibility.",
+      "image": "/assets/images/integration.jpg",
+      "stats": [
+        { "label": "Local Chapters", "value": "12" },
+        { "label": "Awareness Drives", "value": "28+" },
+        { "label": "Cultural Events", "value": "20" }
+      ],
+      "highlights": [
+        "Inclusive dialogue and participation",
+        "Shared civic values across regions",
+        "Unity through community action"
+      ],
+      "story": [
+        "Our national integration initiatives bring diverse communities together around common values of respect, dignity, and patriotism.",
+        "These programmes help citizens feel connected to the larger national mission, while also recognising and celebrating regional identities."
+      ],
+      "gallery": [
+        "/assets/images/2.webp",
+        "/assets/images/5.webp",
+        "/assets/images/8.webp"
+      ]
+    },
+    {
+      "slug": "cultural-heritage",
+      "title": "Cultural Heritage",
+      "subtitle": "Preserving identity through shared remembrance",
+      "description": "Our heritage initiatives focus on creating awareness around India’s historic values, public memory, and cultural continuity across generations.",
+      "image": "/assets/images/9.webp",
+      "stats": [
+        { "label": "Heritage Sessions", "value": "15+" },
+        { "label": "School Partnerships", "value": "9" },
+        { "label": "Regional Forums", "value": "11" }
+      ],
+      "highlights": [
+        "Storytelling and cultural learning",
+        "Intergenerational participation",
+        "Preserving public memory"
+      ],
+      "story": [
+        "Heritage is not just memory—it is a living bridge between generations. Bharat Bharti creates spaces where communities rediscover and celebrate their shared roots.",
+        "By connecting history with present-day civic action, these efforts strengthen community identity and cross-cultural respect."
+      ],
+      "gallery": [
+        "/assets/images/10.webp",
+        "/assets/images/13.webp",
+        "/assets/images/16.webp"
+      ]
+    },
+    {
+      "slug": "education-and-youth",
+      "title": "Education & Youth",
+      "subtitle": "Building informed and responsible citizens",
+      "description": "Education remains one of the strongest foundations for national growth. We focus on youth development, awareness, and responsible leadership through educational outreach.",
+      "image": "/assets/images/27.webp",
+      "stats": [
+        { "label": "Student Outreach", "value": "5k+" },
+        { "label": "Mentor Sessions", "value": "40+" },
+        { "label": "Youth Forums", "value": "18" }
+      ],
+      "highlights": [
+        "Mentoring and student engagement",
+        "Responsible citizenship education",
+        "Opportunities for youth leadership"
+      ],
+      "story": [
+        "Young minds are the future of public life. Bharat Bharti supports them with educational guidance, mentorship, and practical opportunities to contribute meaningfully to society.",
+        "This work builds awareness, confidence, and a stronger understanding of national values in the next generation."
+      ],
+      "gallery": [
+        "/assets/images/20.webp",
+        "/assets/images/27.webp",
+        "/assets/images/5.webp"
+      ]
+    }
+  ]
+}

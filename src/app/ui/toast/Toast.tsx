@@ -30,7 +30,7 @@ const Toast: React.FC<ToastProps> = ({ message, type = "info", onClose }) => {
 
   return (
     <div
-      className={`flex items-center gap-3 px-4 py-3 rounded-lg border shadow-md transition-all duration-300 ${toastStyles[type]}`}
+      className={`flex items-center gap-3 rounded-lg border px-4 py-3 shadow-md transition-all duration-300 ${toastStyles[type]}`}
     >
       {icons[type]}
       <span className="text-sm font-medium flex-1">{message}</span>
