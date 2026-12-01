@@ -12,6 +12,7 @@ const RememberSection = lazy(() => import("./components/RememberSection/Remember
 const UnifierSection = lazy(() => import("./components/UnifierSection/UnifierSection"));
 const EkBhartiSection = lazy(() => import("./components/EkBharatSection/EkBharatSection"));
 const VisionMissionSection = lazy(() => import("./components/VisionMissionSection/VisionMissionSection"));
+const MediaPressSection = lazy(() => import("./components/MediaPressSection/MediaPressSection"));
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       <NbaSection />
       <OfficeBearersSection />
       <FeaturesSection />
+      <MediaPressSection />
       <AppointmentSection />
       <MembersSection />
       <LeadershipTeam />
